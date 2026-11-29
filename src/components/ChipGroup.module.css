@@ -1,0 +1,29 @@
+.stacked {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inline {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+}
+
+.label {
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.inline .label {
+  flex: 0 0 170px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-sm);
+}

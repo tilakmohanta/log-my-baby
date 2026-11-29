@@ -55,12 +55,16 @@
 
   --stop: #ff7a6b;
 
+  /* Text on a filled accent (selected chip, primary button) */
+  --on-accent: #0e2038;
+
   /* Radii */
   --r-sm: 14px;
   --r-md: 16px;
   --r-lg: 18px;
   --r-card: 22px;
   --r-btn: 26px;
+  --r-section: 26px;
   --r-pill: 999px;
 
   /* Sizes and spacing */
@@ -68,14 +72,21 @@
   --gap: 16px;
   --gap-sm: 10px;
   --rail-w: 64px;
+  --field-h: 48px;
+  --chip-h: 52px;
 
   /* Type scale */
   --fs-2xs: 11px;
   --fs-xs: 12px;
   --fs-sm: 13px;
+  --fs-sm2: 14px;
   --fs-md: 15px;
+  --fs-md2: 16px;
   --fs-lg: 17px;
+  --fs-input: 18px;
+  --fs-btn: 19px;
   --fs-xl: 20px;
+  --fs-title: 22px;
   --fs-2xl: 24px;
   --fs-3xl: 34px;
 

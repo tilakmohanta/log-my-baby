@@ -1,17 +1,29 @@
 import { Navigate, type RouteObject } from 'react-router-dom'
 import { HomeScreen } from '../features/home/HomeScreen'
 import { SettingsScreen } from '../features/settings/SettingsScreen'
+import { SetupScreen } from '../features/setup/SetupScreen'
 import { TapToStart } from '../features/start/TapToStart'
 import { TodayScreen } from '../features/today/TodayScreen'
 import { RailLayout } from './RailLayout'
+import { RequireSettings } from './RequireSettings'
 import { RequireStarted } from './RequireStarted'
 
 export const routes: RouteObject[] = [
   { path: '/start', element: <TapToStart /> },
   {
+    path: '/setup',
     element: (
       <RequireStarted>
-        <RailLayout />
+        <SetupScreen />
+      </RequireStarted>
+    ),
+  },
+  {
+    element: (
+      <RequireStarted>
+        <RequireSettings>
+          <RailLayout />
+        </RequireSettings>
       </RequireStarted>
     ),
     children: [

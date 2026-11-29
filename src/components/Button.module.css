@@ -1,0 +1,26 @@
+.button {
+  height: var(--touch-min);
+  border: 0;
+  border-radius: var(--r-lg);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.primary {
+  padding: 0 34px;
+  background: var(--feed);
+  color: var(--on-accent);
+  font-size: var(--fs-btn);
+}
+
+.secondary {
+  padding: 0 22px;
+  background: var(--surface-2);
+  color: var(--text-soft);
+  font-size: var(--fs-lg);
+}

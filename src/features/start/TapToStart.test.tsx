@@ -6,6 +6,7 @@ import { requestPersistentStorage } from '../../lib/storage'
 import { requestWakeLock } from '../../lib/wakeLock'
 import { useSession } from '../../store/session'
 import { renderRoutes } from '../../test/renderRoutes'
+import { SAMPLE_SETTINGS, resetSettings } from '../../test/settings'
 
 vi.mock('../../lib/audio', () => ({ unlockAudio: vi.fn(async () => true) }))
 vi.mock('../../lib/storage', () => ({ requestPersistentStorage: vi.fn(async () => true) }))
@@ -18,14 +19,16 @@ vi.mock('../../lib/wakeLock', async (importOriginal) => ({
 }))
 
 describe('S0 Tap to start', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     useSession.setState({ started: false, audioUnlocked: false, wakeLock: 'idle' })
     vi.clearAllMocks()
+    await resetSettings(SAMPLE_SETTINGS)
   })
 
-  it('shows the app name and one big start button', () => {
+  it("shows the app name, the baby's name and one big start button", () => {
     renderRoutes('/start')
     expect(screen.getByText('Log My Baby')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Aaru' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Tap to start' })).toBeInTheDocument()
   })
 

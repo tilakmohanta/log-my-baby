@@ -1,0 +1,32 @@
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.button {
+  width: var(--touch-min);
+  height: var(--touch-min);
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+}
+
+.button:active {
+  background: var(--surface-3);
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.value {
+  min-width: 96px;
+  text-align: center;
+  font-size: var(--fs-lg);
+  font-weight: 800;
+}

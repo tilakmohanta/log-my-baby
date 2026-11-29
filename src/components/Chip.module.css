@@ -1,0 +1,22 @@
+.chip {
+  height: var(--chip-h);
+  min-width: var(--touch-min);
+  padding: 0 22px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--text-soft);
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.chip:active {
+  background: var(--surface-3);
+}
+
+.selected,
+.selected:active {
+  background: var(--feed);
+  color: var(--on-accent);
+}

@@ -3,14 +3,30 @@ import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { useSession } from '../store/session'
 import { renderRoutes } from '../test/renderRoutes'
+import { SAMPLE_SETTINGS, resetSettings } from '../test/settings'
 
 vi.mock('../lib/audio', () => ({ unlockAudio: vi.fn(async () => true) }))
 vi.mock('../lib/storage', () => ({ requestPersistentStorage: vi.fn(async () => true) }))
 vi.mock('../lib/wakeLock', () => ({ requestWakeLock: vi.fn(async () => 'active') }))
 
 describe('routing', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     useSession.setState({ started: false, audioUnlocked: false, wakeLock: 'idle' })
+    await resetSettings(SAMPLE_SETTINGS)
+  })
+
+  it('first launch: S0 Tap to start, then Setup', async () => {
+    await resetSettings()
+    const { router } = renderRoutes('/home')
+    expect(router.state.location.pathname).toBe('/start')
+    await userEvent.click(screen.getByRole('button', { name: 'Tap to start' }))
+    expect(router.state.location.pathname).toBe('/setup')
+    expect(screen.getByRole('heading', { name: 'About your baby' })).toBeInTheDocument()
+  })
+
+  it('Setup also waits for Tap to start', () => {
+    const { router } = renderRoutes('/setup')
+    expect(router.state.location.pathname).toBe('/start')
   })
 
   it('sends a fresh launch to S0, then back to the requested screen', async () => {
