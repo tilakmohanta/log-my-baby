@@ -13,7 +13,7 @@ export const SAMPLE_SETTINGS: Settings = {
 
 /** Empties the database, optionally saves `seed`, and reloads the settings cache. */
 export async function resetSettings(seed?: Settings): Promise<void> {
-  await db.settings.clear()
+  await Promise.all([db.settings.clear(), db.entries.clear(), db.nextFeed.clear()])
   if (seed) await saveSettings(seed)
   useSettingsStore.setState({ status: 'loading', settings: null })
   await useSettingsStore.getState().load()

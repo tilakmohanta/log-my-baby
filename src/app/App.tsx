@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { RouterProvider, createBrowserRouter } from 'react-router-dom'
+import { SnackbarHost } from '../components/SnackbarHost'
 import { installWakeLockReacquire } from '../lib/wakeLock'
 import { useSession } from '../store/session'
 import { useSettingsStore } from '../store/settings'
@@ -21,5 +22,10 @@ export function App() {
     [],
   )
 
-  return <RouterProvider router={router} />
+  return (
+    <>
+      <RouterProvider router={router} />
+      <SnackbarHost />
+    </>
+  )
 }

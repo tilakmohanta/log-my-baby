@@ -1,0 +1,28 @@
+.banner {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 10;
+  transform: translateX(-50%);
+  padding: 4px 4px 4px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: var(--r-pill);
+  background: var(--vitd);
+  color: var(--bg);
+  font-size: var(--fs-md);
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 40%);
+}
+
+.action {
+  height: var(--touch-min);
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--vitd-tile);
+  color: var(--vitd);
+  font-weight: 800;
+}

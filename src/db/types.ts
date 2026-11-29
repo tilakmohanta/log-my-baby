@@ -38,3 +38,119 @@ export const DEFAULT_SETTINGS: Omit<Settings, keyof BabySettings> = {
   glanceDelaySec: 60,
   lastBackupAt: null,
 }
+
+/* ---------- Entries (SPEC §6) ---------- */
+
+export type EntryType = 'feed' | 'diaper' | 'sleep' | 'burp' | 'medicine' | 'pump' | 'other'
+
+export type BreastSide = 'left' | 'right'
+
+/** A pause inside a running timer. `endAt` is missing while still paused. */
+export interface PausedInterval {
+  startAt: number
+  endAt?: number
+}
+
+export interface BreastFeedDetails {
+  method: 'breast'
+  leftSec: number
+  rightSec: number
+  lastSide: BreastSide
+  topUp: 'none' | 'pumped' | 'formula'
+  topUpMl: number
+  pausedIntervals: PausedInterval[]
+}
+
+export interface BottleFeedDetails {
+  method: 'bottle'
+  milk: 'pumped' | 'formula' | 'mixed'
+  /** What was in the bottle. Drank = amountMl − leftoverMl. */
+  amountMl: number
+  leftoverMl: number
+  pausedIntervals: PausedInterval[]
+}
+
+export type FeedDetails = BreastFeedDetails | BottleFeedDetails
+
+export type PoopColour = 'mustard' | 'green' | 'brown' | 'black' | 'red' | 'pale'
+
+export interface DiaperDetails {
+  kind: 'pee' | 'poop' | 'both' | 'dry'
+  peeAmount?: 'light' | 'medium' | 'heavy'
+  poopColour?: PoopColour
+  poopTexture?: 'runny' | 'seedy' | 'soft' | 'formed'
+  creamApplied: boolean
+}
+
+export interface SleepDetails {
+  location?: 'crib' | 'bassinet' | 'arms' | 'pram' | 'car-seat'
+  fellAsleep?: 'feeding' | 'rocking' | 'own'
+}
+
+export interface BurpDetails {
+  result: 'good' | 'small' | 'none'
+  count: number
+  spitUp: 'none' | 'little' | 'lot'
+}
+
+export interface MedicineDetails {
+  name: string
+  dose: string
+}
+
+/** SPEC §6 lists `pump` as a type but gives no fields; amount is the useful one. */
+export interface PumpDetails {
+  amountMl?: number
+}
+
+export interface OtherDetails {
+  label: 'pumping' | 'bath' | 'temperature' | 'weight' | 'note'
+  value?: string
+  unit?: string
+}
+
+interface EntryDetailsMap {
+  feed: FeedDetails
+  diaper: DiaperDetails
+  sleep: SleepDetails
+  burp: BurpDetails
+  medicine: MedicineDetails
+  pump: PumpDetails
+  other: OtherDetails
+}
+
+interface EntryOf<T extends EntryType> {
+  /** Auto-incremented by Dexie; missing before the first save. */
+  id?: number
+  type: T
+  /** UTC ms. */
+  startAt: number
+  /** UTC ms; missing while a timer runs. */
+  endAt?: number
+  details: EntryDetailsMap[T]
+  /** Burp → the feed it followed. */
+  linkedEntryId?: number
+  notes?: string
+  createdAt: number
+  updatedAt: number
+}
+
+/** One row of the `entries` table, discriminated on `type`. */
+export type Entry = { [T in EntryType]: EntryOf<T> }[EntryType]
+
+/** The entry shape for one type, e.g. `EntryOfType<'feed'>`. */
+export type EntryOfType<T extends EntryType> = Extract<Entry, { type: T }>
+
+/* ---------- Next-feed countdown (SPEC §6) ---------- */
+
+export const NEXT_FEED_ID = 'current'
+
+export interface NextFeed {
+  id: typeof NEXT_FEED_ID
+  /** UTC ms the next feed is due. */
+  dueAt: number
+  intervalMin: number
+  snoozedUntil: number | null
+  /** Turned off for this round. */
+  off: boolean
+}

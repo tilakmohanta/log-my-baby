@@ -1,0 +1,30 @@
+.snackbar {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 50;
+  transform: translateX(-50%);
+  max-width: calc(100% - 32px);
+  min-height: var(--touch-min);
+  padding: 0 6px 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-radius: var(--r-sm);
+  background: var(--snackbar-bg);
+  color: var(--snackbar-text);
+  font-size: var(--fs-sm2);
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 40%);
+}
+
+.undo {
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--snackbar-action);
+  font-weight: 800;
+}

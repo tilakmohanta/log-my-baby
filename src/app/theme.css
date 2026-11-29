@@ -54,6 +54,12 @@
   --vitd-soft: #e9d9b8;
 
   --stop: #ff7a6b;
+  --stop-tile: #3d2224;
+
+  /* Undo snackbar (light on dark, from the Home mockup) */
+  --snackbar-bg: #f3efe8;
+  --snackbar-text: #14161f;
+  --snackbar-action: #9a5b00;
 
   /* Text on a filled accent (selected chip, primary button) */
   --on-accent: #0e2038;

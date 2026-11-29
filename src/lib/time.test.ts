@@ -1,0 +1,101 @@
+import { describe, expect, it } from 'vitest'
+import {
+  atLocalTime,
+  formatClock,
+  formatAgo,
+  formatAmount,
+  formatCountdown,
+  formatCountdownWords,
+  formatDuration,
+  formatElapsed,
+  formatInterval,
+  formatTimeOfDay,
+  localDayBounds,
+} from './time'
+
+const S = 1000
+const M = 60 * S
+const H = 60 * M
+
+describe('formatAgo', () => {
+  it('says "just now" under a minute, and for clock skew into the future', () => {
+    expect(formatAgo(0)).toBe('just now')
+    expect(formatAgo(59 * S)).toBe('just now')
+    expect(formatAgo(-5 * M)).toBe('just now')
+  })
+
+  it('counts whole minutes under an hour', () => {
+    expect(formatAgo(1 * M)).toBe('1 m ago')
+    expect(formatAgo(40 * M + 59 * S)).toBe('40 m ago')
+    expect(formatAgo(59 * M + 59 * S)).toBe('59 m ago')
+  })
+
+  it('uses hours and minutes from one hour, dropping "0 m"', () => {
+    expect(formatAgo(60 * M)).toBe('1 h ago')
+    expect(formatAgo(1 * H + 18 * M)).toBe('1 h 18 m ago')
+    expect(formatAgo(23 * H + 59 * M)).toBe('23 h 59 m ago')
+  })
+
+  it('switches to days from 24 hours', () => {
+    expect(formatAgo(24 * H)).toBe('1 d ago')
+    expect(formatAgo(50 * H)).toBe('2 d ago')
+  })
+})
+
+describe('durations and countdowns', () => {
+  it('formats durations in whole minutes', () => {
+    expect(formatDuration(25 * M + 40 * S)).toBe('25 m')
+    expect(formatDuration(2 * H + 20 * M)).toBe('2 h 20 m')
+    expect(formatDuration(3 * H)).toBe('3 h')
+    expect(formatDuration(20 * S)).toBe('0 m')
+  })
+
+  it('rounds countdowns up so they never show zero early', () => {
+    expect(formatCountdown(1 * H + 42 * M)).toBe('1:42')
+    expect(formatCountdown(1 * H + 41 * M + 1 * S)).toBe('1:42')
+    expect(formatCountdown(30 * S)).toBe('0:01')
+    expect(formatCountdown(0)).toBe('0:00')
+    expect(formatCountdownWords(1 * H + 41 * M + 1 * S)).toBe('1 h 42 m')
+  })
+
+  it('formats a running timer from whole elapsed minutes', () => {
+    expect(formatElapsed(25 * M + 59 * S)).toBe('0:25')
+    expect(formatElapsed(2 * H + 5 * M)).toBe('2:05')
+  })
+
+  it('formats feed intervals', () => {
+    expect(formatInterval(180)).toBe('3 h')
+    expect(formatInterval(150)).toBe('2 h 30 m')
+  })
+})
+
+describe('local days', () => {
+  it('finds local midnight and the next one', () => {
+    const t = new Date(2026, 10, 29, 15, 30).getTime()
+    expect(localDayBounds(t)).toEqual({
+      start: new Date(2026, 10, 29).getTime(),
+      end: new Date(2026, 10, 30).getTime(),
+    })
+  })
+
+  it('places a minutes-after-midnight setting on a day', () => {
+    const t = new Date(2026, 10, 29, 15, 30).getTime()
+    expect(atLocalTime(t, 10 * 60 + 5)).toBe(new Date(2026, 10, 29, 10, 5).getTime())
+  })
+})
+
+describe('formatAmount', () => {
+  it('shows ml, or oz rounded to the nearest half', () => {
+    expect(formatAmount(60, 'ml')).toBe('60 ml')
+    expect(formatAmount(60, 'oz')).toBe('2 oz')
+    expect(formatAmount(45, 'oz')).toBe('1.5 oz')
+  })
+})
+
+describe('formatClock', () => {
+  it('uses 12-hour time with AM/PM, as in the design', () => {
+    expect(formatClock(new Date(2026, 10, 29, 6, 40).getTime())).toBe('6:40 AM')
+    expect(formatClock(new Date(2026, 10, 29, 17, 5).getTime())).toBe('5:05 PM')
+    expect(formatTimeOfDay(10 * 60, new Date(2026, 10, 29).getTime())).toBe('10:00 AM')
+  })
+})

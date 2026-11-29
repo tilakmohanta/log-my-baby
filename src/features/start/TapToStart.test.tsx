@@ -40,7 +40,7 @@ describe('S0 Tap to start', () => {
     expect(requestWakeLock).toHaveBeenCalledTimes(1)
     expect(requestPersistentStorage).toHaveBeenCalledTimes(1)
     expect(router.state.location.pathname).toBe('/home')
-    expect(screen.getByRole('heading', { name: 'Home' })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Quick log' })).toBeInTheDocument()
 
     const state = useSession.getState()
     expect(state.started).toBe(true)
@@ -56,7 +56,7 @@ describe('S0 Tap to start', () => {
     renderRoutes('/start')
     await userEvent.click(screen.getByRole('button', { name: 'Tap to start' }))
 
-    expect(screen.getByRole('heading', { name: 'Home' })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Quick log' })).toBeInTheDocument()
     expect(await screen.findByRole('status')).toHaveTextContent(/Screen may turn off/)
   })
 })

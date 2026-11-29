@@ -1,0 +1,88 @@
+.button {
+  min-width: 0;
+  min-height: var(--touch-min);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  border: 0;
+  border-radius: var(--r-btn);
+  background: var(--tile);
+  color: var(--text);
+  text-align: left;
+}
+
+.chip {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-md);
+  background: var(--chip);
+  color: var(--accent);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+}
+
+.subtitle {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--soft);
+}
+
+.feed {
+  --tile: var(--feed-tile);
+  --chip: var(--feed-chip);
+  --accent: var(--feed);
+  --soft: var(--feed-soft);
+}
+
+.diaper {
+  --tile: var(--diaper-tile);
+  --chip: var(--diaper-chip);
+  --accent: var(--diaper);
+  --soft: var(--diaper-soft);
+}
+
+.sleep {
+  --tile: var(--sleep-tile);
+  --chip: var(--sleep-chip);
+  --accent: var(--sleep);
+  --soft: var(--sleep-soft);
+}
+
+.burp {
+  --tile: var(--burp-tile);
+  --chip: var(--burp-chip);
+  --accent: var(--burp);
+  --soft: var(--burp-soft);
+}
+
+.vitd {
+  --tile: var(--vitd-tile);
+  --chip: var(--vitd-chip);
+  --accent: var(--vitd);
+  --soft: var(--vitd-soft);
+}
+
+.other {
+  --tile: var(--surface);
+  --chip: var(--surface-2);
+  --accent: var(--text-soft);
+  --soft: var(--text-muted);
+
+  border: 2px dashed var(--border-dash);
+}
