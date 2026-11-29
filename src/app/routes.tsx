@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react'
 import { Navigate, type RouteObject } from 'react-router-dom'
-import { BurpPlaceholder } from '../features/burp/BurpPlaceholder'
+import { BurpScreen } from '../features/burp/BurpScreen'
+import { DiaperScreen } from '../features/diaper/DiaperScreen'
 import { FeedDetailsScreen } from '../features/feeding/FeedDetailsScreen'
 import { FeedingScreen } from '../features/feeding/FeedingScreen'
 import { HomeScreen } from '../features/home/HomeScreen'
 import { SettingsScreen } from '../features/settings/SettingsScreen'
+import { SleepScreen } from '../features/sleep/SleepScreen'
 import { SetupScreen } from '../features/setup/SetupScreen'
 import { TapToStart } from '../features/start/TapToStart'
 import { TodayScreen } from '../features/today/TodayScreen'
@@ -23,10 +25,8 @@ function guarded(element: ReactNode): ReactNode {
   )
 }
 
-/** Activity screens that open full screen from Home; placeholders until their phase. */
+/** Screens that open full screen from Home; placeholders until their phase. */
 const ACTIVITY_PLACEHOLDERS: { path: string; title: string }[] = [
-  { path: '/diaper', title: 'Diaper' },
-  { path: '/sleep', title: 'Sleep' },
   { path: '/other', title: 'Other' },
 ]
 
@@ -45,8 +45,9 @@ export const routes: RouteObject[] = [
     children: [
       { path: '/feeding', element: <FeedingScreen /> },
       { path: '/feeding/:id/details', element: <FeedDetailsScreen /> },
-      // Burping comes in phase 6; for now it only confirms the feed and offers Skip.
-      { path: '/burp', element: <BurpPlaceholder /> },
+      { path: '/diaper', element: <DiaperScreen /> },
+      { path: '/burp', element: <BurpScreen /> },
+      { path: '/sleep', element: <SleepScreen /> },
       ...ACTIVITY_PLACEHOLDERS.map(({ path, title }) => ({
         path,
         element: <FullScreenPlaceholder title={title} />,

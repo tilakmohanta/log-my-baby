@@ -10,6 +10,9 @@ import { BigButton } from '../../components/BigButton'
 import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { formatAge, getAge } from '../../lib/age'
 import { useStopFeed } from '../feeding/useStopFeed'
+import { useStopSleep } from '../sleep/useStopSleep'
+import { startBurp } from '../../db/burps'
+import { startSleep } from '../../db/sleeps'
 import { formatClock, localDayBounds } from '../../lib/time'
 import { useLiveQuery } from '../../lib/useLiveQuery'
 import { useNow } from '../../lib/useNow'
@@ -20,7 +23,12 @@ import styles from './HomeScreen.module.css'
 import { LastTiles } from './LastTiles'
 import { NextFeedCard } from './NextFeedCard'
 import { NextFeedPanel } from './NextFeedPanel'
-import { ActiveTimerBanner, FeedStopButton } from './ActiveTimerBanner'
+import {
+  ActiveTimerBanner,
+  BurpRunningButton,
+  FeedStopButton,
+  SleepStopButton,
+} from './ActiveTimerBanner'
 import { getNextFeedState } from './nextFeedState'
 import { nextStartSide } from '../feeding/startSide'
 import { useVitaminD } from './useVitaminD'
@@ -36,6 +44,7 @@ export function HomeScreen() {
   const { settings } = useSettings()
   const wakeLock = useSession((s) => s.wakeLock)
   const stopFeed = useStopFeed()
+  const stopSleep = useStopSleep()
   const now = useNow(TICK_MS)
   const [panelOpen, setPanelOpen] = useState(false)
 
@@ -44,6 +53,17 @@ export function HomeScreen() {
   const query = useCallback(() => loadHomeData(dayStart), [dayStart])
   const data = useLiveQuery(query)
   const runningFeed = data?.runningFeed ?? null
+  const runningSleep = data?.runningSleep ?? null
+  const runningBurp = data?.runningBurp ?? null
+  const [starting, setStarting] = useState(false)
+
+  /** Starts a timer once (a double tap must not start two), then opens its screen. */
+  const startTimer = async (start: () => Promise<unknown>, path: string) => {
+    if (starting) return
+    setStarting(true)
+    await start()
+    navigate(path)
+  }
 
   const givenAt = data?.vitaminDGivenAt ?? null
   const vitamin = useVitaminD(settings?.vitaminDDose ?? '', givenAt)
@@ -114,20 +134,30 @@ export function HomeScreen() {
             subtitle="Quick log"
             onClick={() => navigate('/diaper')}
           />
-          <BigButton
-            tone="sleep"
-            icon={<MoonIcon size={30} />}
-            title="Sleep"
-            subtitle="Tap to start timer"
-            onClick={() => navigate('/sleep')}
-          />
-          <BigButton
-            tone="burp"
-            icon={<BurpIcon size={30} />}
-            title="Burping"
-            subtitle="Tap to start timer"
-            onClick={() => navigate('/burp')}
-          />
+          {runningSleep ? (
+            <SleepStopButton sleep={runningSleep} onStop={() => void stopSleep(runningSleep)} />
+          ) : (
+            <BigButton
+              tone="sleep"
+              icon={<MoonIcon size={30} />}
+              title="Sleep"
+              subtitle="Tap to start timer"
+              disabled={!data}
+              onClick={() => void startTimer(() => startSleep(), '/sleep')}
+            />
+          )}
+          {runningBurp ? (
+            <BurpRunningButton burp={runningBurp} onOpen={() => navigate('/burp')} />
+          ) : (
+            <BigButton
+              tone="burp"
+              icon={<BurpIcon size={30} />}
+              title="Burping"
+              subtitle="Tap to start timer"
+              disabled={!data}
+              onClick={() => void startTimer(() => startBurp(), '/burp')}
+            />
+          )}
           <BigButton
             tone="vitd"
             icon={<SunIcon size={30} />}

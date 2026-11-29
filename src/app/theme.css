@@ -49,6 +49,29 @@
   --burp-chip: #22504f;
   --burp-soft: #b3e1de;
 
+  /* Filled-tile borders and text on a filled accent, per activity (S5, S6, S7 mockups) */
+  --diaper-border: #2d5a45;
+  --on-diaper: #0d2a1c;
+  --burp-border: #2e6463;
+  --on-burp: #0b2524;
+  --on-sleep: #1b1538;
+
+  /* S7 extra-dark night screen */
+  --sleep-bg: #0e0f17;
+  --sleep-surface: #1a1a2a;
+  --sleep-border: #26263a;
+  --sleep-text: #e6e1f5;
+  --sleep-muted: #9d97b8;
+  --sleep-chip-text: #b9b4cf;
+
+  /* S6 poop colour swatches */
+  --poop-mustard: #d9a93a;
+  --poop-green: #6f8f3a;
+  --poop-brown: #7a4e2d;
+  --poop-black: #1a1a1a;
+  --poop-red: #b3362b;
+  --poop-pale: #e8e2d0;
+
   --vitd: #f5c063;
   --vitd-tile: #3d3220;
   --vitd-chip: #57472b;

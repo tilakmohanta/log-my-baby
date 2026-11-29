@@ -118,7 +118,7 @@ describe('S2 Home', () => {
     expect(within(card).queryByRole('button')).not.toBeInTheDocument()
   })
 
-  it('opens the placeholder screens from the grid', async () => {
+  it('opens the Diaper quick log from the grid', async () => {
     const router = renderHome()
     await userEvent.click(screen.getByRole('button', { name: /^Diaper/ }))
     expect(router.state.location.pathname).toBe('/diaper')

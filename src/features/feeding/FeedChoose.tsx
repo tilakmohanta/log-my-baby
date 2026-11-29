@@ -3,7 +3,9 @@ import { useNavigate } from 'react-router-dom'
 import { BackIcon } from '../../assets/icons/BackIcon'
 import { BottleIcon } from '../../assets/icons/BottleIcon'
 import { HeartIcon } from '../../assets/icons/HeartIcon'
+import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { lastBottleMl, saveFeed, startFeed } from '../../db/feeds'
+import { getRunningSleep, updateSleep } from '../../db/sleeps'
 import { formatAgo } from '../../lib/time'
 import { feedSummary } from './feedSummary'
 import { useLiveQuery } from '../../lib/useLiveQuery'
@@ -12,6 +14,7 @@ import { useSettings } from '../../store/settings'
 import styles from './FeedChoose.module.css'
 import { loadChooseData } from './feedingData'
 import { newFeedDetails, type FeedEntry, type FeedMethod } from './feedLogic'
+import { endSleepForFeed } from '../sleep/sleepLogic'
 import { SIDE_LABEL } from './useStopFeed'
 
 interface FeedChooseProps {
@@ -27,11 +30,36 @@ export function FeedChoose({ running }: FeedChooseProps) {
   const now = useNow(30_000)
   const [busy, setBusy] = useState(false)
 
-  const start = async (method: FeedMethod) => {
+  /** The method picked while a sleep runs, waiting for "End sleep now?". */
+  const [askEndSleep, setAskEndSleep] = useState<FeedMethod | null>(null)
+
+  const pick = async (method: FeedMethod) => {
+    if (busy || !data || !settings) return
+    if (!running) {
+      if (await getRunningSleep()) {
+        setAskEndSleep(method)
+        return
+      }
+    }
+    await start(method, false)
+  }
+
+  const start = async (method: FeedMethod, endSleep: boolean) => {
     if (busy || !data || !settings) return
     setBusy(true)
+    setAskEndSleep(null)
     const ml = await lastBottleMl(settings.defaultBottleMl)
     const at = Date.now()
+    if (endSleep) {
+      const sleep = await getRunningSleep()
+      if (sleep?.id !== undefined) {
+        await updateSleep(
+          sleep.id,
+          (e) => (e.endAt === undefined ? endSleepForFeed(e, at) : null),
+          at,
+        )
+      }
+    }
     if (running) {
       // Changing the type keeps the start time (and any pauses).
       if (running.details.method !== method) {
@@ -75,7 +103,7 @@ export function FeedChoose({ running }: FeedChooseProps) {
           type="button"
           className={styles.choice}
           disabled={!data || busy}
-          onClick={() => void start('breast')}
+          onClick={() => void pick('breast')}
         >
           <span className={styles.icon}>
             <HeartIcon size={36} />
@@ -92,7 +120,7 @@ export function FeedChoose({ running }: FeedChooseProps) {
           type="button"
           className={styles.choice}
           disabled={!data || busy}
-          onClick={() => void start('bottle')}
+          onClick={() => void pick('bottle')}
         >
           <span className={styles.icon}>
             <BottleIcon size={36} />
@@ -103,6 +131,17 @@ export function FeedChoose({ running }: FeedChooseProps) {
           </span>
         </button>
       </div>
+
+      {askEndSleep !== null && (
+        <ConfirmDialog
+          message="End sleep now?"
+          confirmLabel="Yes"
+          cancelLabel="Keep both"
+          onConfirm={() => void start(askEndSleep, true)}
+          onCancel={() => void start(askEndSleep, false)}
+          onDismiss={() => setAskEndSleep(null)}
+        />
+      )}
     </div>
   )
 }

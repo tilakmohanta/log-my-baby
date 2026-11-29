@@ -3,6 +3,7 @@ import {
   atLocalTime,
   formatClock,
   formatTimer,
+  formatTimerHms,
   pastTimeFromInput,
   toTimeInputValue,
   formatAgo,
@@ -109,6 +110,13 @@ describe('formatTimer / time inputs', () => {
     expect(formatTimer((18 * 60 + 4) * 1000)).toBe('18:04')
     expect(formatTimer((3600 + 5 * 60 + 9) * 1000)).toBe('1:05:09')
     expect(formatTimer(-5)).toBe('0:00')
+  })
+
+  it('formatTimerHms always shows the hour (S7 sleep timer)', () => {
+    expect(formatTimerHms(7_000)).toBe('0:00:07')
+    expect(formatTimerHms((54 * 60 + 5) * 1000)).toBe('0:54:05')
+    expect(formatTimerHms((12 * 3600 + 3 * 60 + 9) * 1000)).toBe('12:03:09')
+    expect(formatTimerHms(-5)).toBe('0:00:00')
   })
 
   it('reads a time input as the latest past moment', () => {

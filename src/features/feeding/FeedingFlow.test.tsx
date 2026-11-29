@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { routes } from '../../app/routes'
 import { db } from '../../db/db'
 import { addEntry } from '../../db/entries'
+import { startSleep } from '../../db/sleeps'
 import { getNextFeed, setNextFeed } from '../../db/nextFeed'
 import type { EntryOfType } from '../../db/types'
 import { formatClock } from '../../lib/time'
@@ -102,8 +103,15 @@ describe('Feeding flow', () => {
       `Feed saved · next feed due ${formatClock(NOW + 180 * M)}`,
     )
 
+    // The burp timer follows the feed and is linked to it.
+    const burps = await db.entries.where('type').equals('burp').toArray()
+    expect(burps).toHaveLength(1)
+    expect(burps[0].linkedEntryId).toBe(feed.id)
+    expect(burps[0].endAt).toBeUndefined()
+
     await userEvent.click(screen.getByRole('button', { name: 'Skip' }))
-    expect(router.state.location.pathname).toBe('/home')
+    await vi.waitFor(() => expect(router.state.location.pathname).toBe('/home'))
+    expect(await db.entries.where('type').equals('burp').count()).toBe(0)
   })
 
   it('bottle: defaults to the last bottle amount; quick chip, 2 h from the end', async () => {
@@ -285,5 +293,45 @@ describe('running feed after a reload', () => {
     renderAt('/home')
     await screen.findByRole('button', { name: 'Stop feeding' })
     expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+  })
+
+  describe('starting a feed while she sleeps (S7)', () => {
+    const sleepRow = async () => {
+      const rows = await db.entries.where('type').equals('sleep').toArray()
+      expect(rows).toHaveLength(1)
+      return rows[0] as EntryOfType<'sleep'>
+    }
+
+    it('"End sleep now?" → Yes ends the sleep when the feed starts', async () => {
+      await startSleep(NOW - 90 * M)
+      renderAt('/feeding')
+      await choose(/^Breast \(direct\)/)
+      const dialog = await screen.findByRole('alertdialog', { name: 'End sleep now?' })
+      await userEvent.click(within(dialog).getByRole('button', { name: 'Yes' }))
+
+      expect(await screen.findByText('FEEDING FOR')).toBeInTheDocument()
+      expect((await sleepRow()).endAt).toBe((await onlyFeed()).startAt)
+    })
+
+    it('"Keep both" starts the feed and the sleep keeps running', async () => {
+      await startSleep(NOW - 90 * M)
+      renderAt('/feeding')
+      await choose(/^Bottle/)
+      await userEvent.click(await screen.findByRole('button', { name: 'Keep both' }))
+
+      expect(await screen.findByText('FEEDING FOR')).toBeInTheDocument()
+      expect((await onlyFeed()).details.method).toBe('bottle')
+      expect((await sleepRow()).endAt).toBeUndefined()
+    })
+
+    it('Escape closes the question without starting a feed', async () => {
+      await startSleep(NOW - 90 * M)
+      renderAt('/feeding')
+      await choose(/^Bottle/)
+      await screen.findByRole('alertdialog')
+      await userEvent.keyboard('{Escape}')
+      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+      expect(await db.entries.where('type').equals('feed').count()).toBe(0)
+    })
   })
 })

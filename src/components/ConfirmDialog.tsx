@@ -7,6 +7,8 @@ interface ConfirmDialogProps {
   cancelLabel: string
   onConfirm: () => void
   onCancel: () => void
+  /** Escape. Defaults to `onCancel`; set it when Cancel is an action of its own. */
+  onDismiss?: () => void
 }
 
 /**
@@ -19,13 +21,14 @@ export function ConfirmDialog({
   cancelLabel,
   onConfirm,
   onCancel,
+  onDismiss = onCancel,
 }: ConfirmDialogProps) {
   const messageId = useId()
   return (
     <div
       className={styles.backdrop}
       onKeyDown={(e) => {
-        if (e.key === 'Escape') onCancel()
+        if (e.key === 'Escape') onDismiss()
       }}
     >
       <div

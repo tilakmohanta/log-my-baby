@@ -4,6 +4,7 @@ import { Chip } from '../../components/Chip'
 import { ChipGroup, type ChipOption } from '../../components/ChipGroup'
 import { IntervalPicker } from '../../components/IntervalPicker'
 import { Stepper } from '../../components/Stepper'
+import { startBurp } from '../../db/burps'
 import { saveFeed } from '../../db/feeds'
 import { startNextFeed } from '../../db/nextFeed'
 import type {
@@ -126,7 +127,8 @@ export function FeedDetailsForm({ feed, settings, lastBottleMl, startSide }: Fee
     await saveFeed(saved, now)
     // A fresh round, so an early feed resets the countdown and any alert state.
     await startNextFeed(nextFeedDueAt(saved, intervalMin, settings.countFrom), intervalMin)
-    navigate(`/burp?feed=${feed.id}`, { replace: true })
+    if (feed.id !== undefined) await startBurp({ feedId: feed.id })
+    navigate('/burp', { replace: true })
   }
 
   const minutes = Math.max(1, Math.round(totalSec / 60))

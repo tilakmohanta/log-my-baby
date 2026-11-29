@@ -10,6 +10,7 @@ export interface HomeData {
   lastDiaper: EntryOfType<'diaper'> | null
   lastSleep: EntryOfType<'sleep'> | null
   runningSleep: EntryOfType<'sleep'> | null
+  runningBurp: EntryOfType<'burp'> | null
   vitaminDGivenAt: number | null
   nextFeed: NextFeed | null
 }
@@ -23,6 +24,7 @@ export async function loadHomeData(dayTs: number): Promise<HomeData> {
     lastDiaper,
     lastSleep,
     runningSleep,
+    runningBurp,
     medicine,
     nextFeed,
   ] = await Promise.all([
@@ -32,6 +34,7 @@ export async function loadHomeData(dayTs: number): Promise<HomeData> {
     latestEntry('diaper'),
     latestEntry('sleep', { completedOnly: true }),
     runningEntry('sleep'),
+    runningEntry('burp'),
     entriesForDay(dayTs, 'medicine'),
     getNextFeed(),
   ])
@@ -42,6 +45,7 @@ export async function loadHomeData(dayTs: number): Promise<HomeData> {
     lastDiaper: lastDiaper ?? null,
     lastSleep: lastSleep ?? null,
     runningSleep: runningSleep ?? null,
+    runningBurp: runningBurp ?? null,
     vitaminDGivenAt: lastGivenToday(medicine, dayTs),
     nextFeed,
   }

@@ -1,7 +1,10 @@
+import { BurpIcon } from '../../assets/icons/BurpIcon'
 import { StopIcon } from '../../assets/icons/StopIcon'
 import { BigButton } from '../../components/BigButton'
-import { formatTimer } from '../../lib/time'
+import { formatElapsed, formatTimer } from '../../lib/time'
 import { useNow } from '../../lib/useNow'
+import type { BurpEntry } from '../burp/burpLogic'
+import { sleepDurationMs, type SleepEntry } from '../sleep/sleepLogic'
 import { activeElapsedMs, currentSide, isPaused, type FeedEntry } from '../feeding/feedLogic'
 import { SIDE_LABEL } from '../feeding/useStopFeed'
 import styles from './ActiveTimerBanner.module.css'
@@ -41,6 +44,35 @@ export function FeedStopButton({ feed, onStop }: { feed: FeedEntry; onStop: () =
       subtitle={`Feeding ${formatTimer(activeElapsedMs(feed, now))}`}
       aria-label="Stop feeding"
       onClick={onStop}
+    />
+  )
+}
+
+/** The Sleep grid button while she sleeps: STOP with "Sleeping 0:25" (h:mm); tapping saves. */
+export function SleepStopButton({ sleep, onStop }: { sleep: SleepEntry; onStop: () => void }) {
+  const now = useNow(TIMER_TICK_MS)
+  return (
+    <BigButton
+      tone="stop"
+      icon={<StopIcon size={26} />}
+      title="STOP"
+      subtitle={`Sleeping ${formatElapsed(sleepDurationMs(sleep, now))}`}
+      aria-label="Stop sleep"
+      onClick={onStop}
+    />
+  )
+}
+
+/** The Burping grid button while a burp timer runs: shows the time and opens S5. */
+export function BurpRunningButton({ burp, onOpen }: { burp: BurpEntry; onOpen: () => void }) {
+  const now = useNow(TIMER_TICK_MS)
+  return (
+    <BigButton
+      tone="burp"
+      icon={<BurpIcon size={30} />}
+      title="Burping"
+      subtitle={`${formatTimer(now - burp.startAt)} · tap to open`}
+      onClick={onOpen}
     />
   )
 }

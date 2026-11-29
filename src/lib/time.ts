@@ -113,6 +113,15 @@ export function formatTimer(elapsedMs: number): string {
   return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`
 }
 
+/** A long stopwatch that always shows hours: "0:00:07", "0:54:05", "12:03:09". */
+export function formatTimerHms(elapsedMs: number): string {
+  const total = Math.floor(Math.max(0, elapsedMs) / 1000)
+  const h = Math.floor(total / 3600)
+  const m = String(Math.floor((total % 3600) / 60)).padStart(2, '0')
+  const s = String(total % 60).padStart(2, '0')
+  return `${h}:${m}:${s}`
+}
+
 /** "HH:MM" (24-hour) for an `<input type="time">`. */
 export function toTimeInputValue(ts: number): string {
   const d = new Date(ts)
