@@ -1,0 +1,49 @@
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.groupLabel {
+  font-size: var(--fs-sm2);
+  font-weight: 800;
+  color: var(--sleep-muted);
+}
+
+.optional {
+  font-weight: 700;
+}
+
+.places {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.how {
+  display: flex;
+  gap: 10px;
+}
+
+.chip {
+  min-width: 0;
+  height: 58px;
+  border: 2px solid var(--sleep-border);
+  border-radius: var(--r-lg);
+  background: var(--sleep-surface);
+  color: var(--sleep-chip-text);
+  font-size: var(--fs-lg);
+  font-weight: 800;
+}
+
+.small {
+  flex: 1 1 0;
+  height: var(--touch-min);
+  font-size: var(--fs-md);
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--sleep);
+  background: var(--sleep-chip);
+  color: var(--sleep-text);
+}

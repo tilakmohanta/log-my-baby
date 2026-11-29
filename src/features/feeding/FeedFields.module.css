@@ -1,0 +1,63 @@
+.sectionLabel,
+.boxLabel,
+.nextLabel {
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.boxLabel,
+.nextLabel {
+  font-size: var(--fs-xs);
+}
+
+.sideRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sideBox,
+.nextBox {
+  flex: 0 0 auto;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.nextBox {
+  flex: 1 1 120px;
+  justify-content: center;
+  background: var(--feed-tile);
+}
+
+.nextLabel {
+  color: var(--feed-soft);
+}
+
+.nextSide {
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  color: var(--feed);
+}
+
+.amount,
+.inline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.quick {
+  display: flex;
+  gap: 8px;
+}
+
+.quick button {
+  padding: 0 14px;
+}

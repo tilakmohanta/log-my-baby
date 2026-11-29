@@ -4,17 +4,11 @@ import { BackIcon } from '../../assets/icons/BackIcon'
 import { MoonIcon } from '../../assets/icons/MoonIcon'
 import { TimeDialog } from '../../components/TimeDialog'
 import { getRunningSleep, updateSleep } from '../../db/sleeps'
-import type { SleepDetails } from '../../db/types'
 import { formatClock, formatTimerHms } from '../../lib/time'
 import { useLiveQuery } from '../../lib/useLiveQuery'
 import { useNow } from '../../lib/useNow'
-import {
-  FELL_ASLEEP_OPTIONS,
-  LOCATION_OPTIONS,
-  moveSleepStart,
-  sleepDurationMs,
-  type SleepEntry,
-} from './sleepLogic'
+import { SleepFields } from './SleepFields'
+import { moveSleepStart, sleepDurationMs, type SleepEntry } from './sleepLogic'
 import styles from './SleepScreen.module.css'
 import { useStopSleep } from './useStopSleep'
 
@@ -33,15 +27,6 @@ function SleepTimer({ sleep }: { sleep: SleepEntry }) {
   const [editingStart, setEditingStart] = useState(false)
   const [busy, setBusy] = useState(false)
   const id = sleep.id
-
-  /** A second tap on the chosen chip clears it (both questions are optional). */
-  const toggle = <K extends keyof SleepDetails>(key: K, value: SleepDetails[K]) => {
-    if (id === undefined) return
-    void updateSleep(id, (e) => ({
-      ...e,
-      details: { ...e.details, [key]: e.details[key] === value ? undefined : value },
-    }))
-  }
 
   const saveStart = async (ts: number) => {
     const result = moveSleepStart(sleep, ts, Date.now())
@@ -96,43 +81,12 @@ function SleepTimer({ sleep }: { sleep: SleepEntry }) {
       </section>
 
       <section className={styles.side} aria-label="Sleep details">
-        <div role="group" aria-labelledby="sleep-where" className={styles.group}>
-          <span id="sleep-where" className={styles.groupLabel}>
-            WHERE IS SHE SLEEPING?
-          </span>
-          <div className={styles.places}>
-            {LOCATION_OPTIONS.map(({ value, label }) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={sleep.details.location === value}
-                className={styles.chip}
-                onClick={() => toggle('location', value)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div role="group" aria-labelledby="sleep-how" className={styles.group}>
-          <span id="sleep-how" className={styles.groupLabel}>
-            HOW DID SHE FALL ASLEEP? <span className={styles.optional}>(optional)</span>
-          </span>
-          <div className={styles.how}>
-            {FELL_ASLEEP_OPTIONS.map(({ value, label }) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={sleep.details.fellAsleep === value}
-                className={[styles.chip, styles.small].join(' ')}
-                onClick={() => toggle('fellAsleep', value)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
+        <SleepFields
+          value={sleep.details}
+          onChange={(details) => {
+            if (id !== undefined) void updateSleep(id, (e) => ({ ...e, details }))
+          }}
+        />
 
         <button type="button" className={styles.woke} disabled={busy} onClick={() => void wokeUp()}>
           <span className={styles.wokeTitle}>Woke up</span>

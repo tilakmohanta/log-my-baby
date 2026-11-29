@@ -34,7 +34,15 @@ export function ActiveTimerBanner({ feed, onOpen }: ActiveTimerBannerProps) {
 }
 
 /** The Feeding grid button while a feed runs: STOP with the running time. */
-export function FeedStopButton({ feed, onStop }: { feed: FeedEntry; onStop: () => void }) {
+export function FeedStopButton({
+  feed,
+  onStop,
+  onLongPress,
+}: {
+  feed: FeedEntry
+  onStop: () => void
+  onLongPress?: () => void
+}) {
   const now = useNow(TIMER_TICK_MS)
   return (
     <BigButton
@@ -44,12 +52,21 @@ export function FeedStopButton({ feed, onStop }: { feed: FeedEntry; onStop: () =
       subtitle={`Feeding ${formatTimer(activeElapsedMs(feed, now))}`}
       aria-label="Stop feeding"
       onClick={onStop}
+      onLongPress={onLongPress}
     />
   )
 }
 
 /** The Sleep grid button while she sleeps: STOP with "Sleeping 0:25" (h:mm); tapping saves. */
-export function SleepStopButton({ sleep, onStop }: { sleep: SleepEntry; onStop: () => void }) {
+export function SleepStopButton({
+  sleep,
+  onStop,
+  onLongPress,
+}: {
+  sleep: SleepEntry
+  onStop: () => void
+  onLongPress?: () => void
+}) {
   const now = useNow(TIMER_TICK_MS)
   return (
     <BigButton
@@ -59,12 +76,21 @@ export function SleepStopButton({ sleep, onStop }: { sleep: SleepEntry; onStop: 
       subtitle={`Sleeping ${formatElapsed(sleepDurationMs(sleep, now))}`}
       aria-label="Stop sleep"
       onClick={onStop}
+      onLongPress={onLongPress}
     />
   )
 }
 
 /** The Burping grid button while a burp timer runs: shows the time and opens S5. */
-export function BurpRunningButton({ burp, onOpen }: { burp: BurpEntry; onOpen: () => void }) {
+export function BurpRunningButton({
+  burp,
+  onOpen,
+  onLongPress,
+}: {
+  burp: BurpEntry
+  onOpen: () => void
+  onLongPress?: () => void
+}) {
   const now = useNow(TIMER_TICK_MS)
   return (
     <BigButton
@@ -73,6 +99,7 @@ export function BurpRunningButton({ burp, onOpen }: { burp: BurpEntry; onOpen: (
       title="Burping"
       subtitle={`${formatTimer(now - burp.startAt)} · tap to open`}
       onClick={onOpen}
+      onLongPress={onLongPress}
     />
   )
 }

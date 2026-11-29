@@ -9,7 +9,8 @@ import { formatClock, formatTimer } from '../../lib/time'
 import { useLiveQuery } from '../../lib/useLiveQuery'
 import { useNow } from '../../lib/useNow'
 import { useSnackbar } from '../../store/snackbar'
-import { RESULT_OPTIONS, SPIT_UP_OPTIONS, type BurpEntry } from './burpLogic'
+import { BurpFields } from './BurpFields'
+import type { BurpEntry } from './burpLogic'
 import styles from './BurpScreen.module.css'
 
 async function loadBurpData() {
@@ -101,18 +102,7 @@ function BurpTimer({ burp, feedDueAt }: BurpTimerProps) {
       </section>
 
       <section className={styles.panel} aria-label="Burp details">
-        <OptionRow
-          label="HOW DID IT GO?"
-          options={RESULT_OPTIONS}
-          value={details.result}
-          onChange={(result) => update({ result })}
-        />
-        <OptionRow
-          label="SPIT-UP?"
-          options={SPIT_UP_OPTIONS}
-          value={details.spitUp}
-          onChange={(spitUp) => update({ spitUp })}
-        />
+        <BurpFields value={details} onChange={update} />
         <div className={styles.actions}>
           <button
             type="button"
@@ -132,34 +122,6 @@ function BurpTimer({ burp, feedDueAt }: BurpTimerProps) {
           </button>
         </div>
       </section>
-    </div>
-  )
-}
-
-interface OptionRowProps<T> {
-  label: string
-  options: { value: T; label: string }[]
-  value: T
-  onChange: (value: T) => void
-}
-
-function OptionRow<T extends string>({ label, options, value, onChange }: OptionRowProps<T>) {
-  return (
-    <div role="group" aria-label={label} className={styles.group}>
-      <span className={styles.groupLabel}>{label}</span>
-      <div className={styles.row}>
-        {options.map((option) => (
-          <button
-            key={option.value}
-            type="button"
-            aria-pressed={option.value === value}
-            className={styles.chip}
-            onClick={() => onChange(option.value)}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
     </div>
   )
 }

@@ -9,9 +9,9 @@ import { SettingsScreen } from '../features/settings/SettingsScreen'
 import { SleepScreen } from '../features/sleep/SleepScreen'
 import { SetupScreen } from '../features/setup/SetupScreen'
 import { TapToStart } from '../features/start/TapToStart'
+import { EntryEditScreen } from '../features/today/edit/EntryEditScreen'
 import { TodayScreen } from '../features/today/TodayScreen'
 import { ActivityLayout } from './ActivityLayout'
-import { FullScreenPlaceholder } from './FullScreenPlaceholder'
 import { RailLayout } from './RailLayout'
 import { RequireSettings } from './RequireSettings'
 import { RequireStarted } from './RequireStarted'
@@ -24,11 +24,6 @@ function guarded(element: ReactNode): ReactNode {
     </RequireStarted>
   )
 }
-
-/** Screens that open full screen from Home; placeholders until their phase. */
-const ACTIVITY_PLACEHOLDERS: { path: string; title: string }[] = [
-  { path: '/other', title: 'Other' },
-]
 
 export const routes: RouteObject[] = [
   { path: '/start', element: <TapToStart /> },
@@ -48,10 +43,8 @@ export const routes: RouteObject[] = [
       { path: '/diaper', element: <DiaperScreen /> },
       { path: '/burp', element: <BurpScreen /> },
       { path: '/sleep', element: <SleepScreen /> },
-      ...ACTIVITY_PLACEHOLDERS.map(({ path, title }) => ({
-        path,
-        element: <FullScreenPlaceholder title={title} />,
-      })),
+      { path: '/entry/new', element: <EntryEditScreen /> },
+      { path: '/entry/:id', element: <EntryEditScreen /> },
       {
         element: <RailLayout />,
         children: [

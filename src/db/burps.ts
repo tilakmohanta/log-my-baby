@@ -1,5 +1,5 @@
 import { db } from './db'
-import { addEntry, runningEntry, updateEntry } from './entries'
+import { addEntry, latestEntry, runningEntry, updateEntry } from './entries'
 import type { BurpDetails, EntryOfType } from './types'
 
 type BurpEntry = EntryOfType<'burp'>
@@ -79,4 +79,13 @@ export async function stopBurp(id: number, endAt = Date.now()): Promise<void> {
     if (entry?.type !== 'burp') return
     await db.entries.put({ ...entry, endAt: Math.max(entry.startAt, endAt), updatedAt: endAt })
   })
+}
+
+/** A burp this long after a feed started still belongs to that feed. */
+const BURP_LINK_WINDOW_MS = 60 * 60_000
+
+/** The feed a burp logged after the fact followed: the latest feed started within 60 min before. */
+export async function feedBefore(at: number): Promise<number | undefined> {
+  const feed = await latestEntry('feed', { where: (e) => e.startAt <= at })
+  return feed && at - feed.startAt <= BURP_LINK_WINDOW_MS ? feed.id : undefined
 }

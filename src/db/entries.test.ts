@@ -1,6 +1,15 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { db } from './db'
-import { addEntry, deleteEntry, entriesForDay, latestEntry, runningEntry } from './entries'
+import { dayTotals } from '../features/today/todayLogic'
+import {
+  addEntry,
+  deleteEntry,
+  deleteEntryWithLinked,
+  entriesForDay,
+  latestEntry,
+  restoreEntries,
+  runningEntry,
+} from './entries'
 
 const at = (d: number, h: number, m = 0) => new Date(2026, 10, d, h, m).getTime()
 
@@ -96,5 +105,60 @@ describe('entries queries', () => {
     expect(day).toHaveLength(3)
     const diapers = await entriesForDay(at(29, 12), 'diaper')
     expect(diapers.map((e) => e.startAt)).toEqual([at(29, 0, 0), at(29, 23, 59)])
+  })
+
+  it('splits days at local midnight in Asia/Kolkata, not UTC', async () => {
+    // 23:59 IST on the 28th is 18:29 UTC; 00:00 IST on the 29th is 18:30 UTC the day before.
+    await diaper(Date.UTC(2026, 10, 28, 18, 29))
+    await diaper(Date.UTC(2026, 10, 28, 18, 30))
+    expect((await entriesForDay(at(28, 12))).map((e) => e.startAt)).toEqual([at(28, 23, 59)])
+    expect((await entriesForDay(at(29, 12))).map((e) => e.startAt)).toEqual([at(29, 0, 0)])
+  })
+
+  it('counts a sleep from 11 PM to 2 AM once, on its start day', async () => {
+    await sleep(at(28, 23), at(29, 2))
+    const day28 = await entriesForDay(at(28, 12))
+    const day29 = await entriesForDay(at(29, 12))
+    expect(day28).toHaveLength(1)
+    expect(day29).toHaveLength(0)
+    expect(dayTotals(day28).sleep.totalMs).toBe(3 * 60 * 60_000)
+    expect(dayTotals(day29).sleep.totalMs).toBe(0)
+  })
+
+  it('deletes a feed with its linked burps, and Undo restores them with the same ids', async () => {
+    const feedId = await addEntry({
+      type: 'feed',
+      startAt: at(29, 5),
+      endAt: at(29, 5, 20),
+      details: {
+        method: 'bottle',
+        milk: 'pumped',
+        amountMl: 60,
+        leftoverMl: 0,
+        pausedIntervals: [],
+      },
+    })
+    const burpId = await addEntry({
+      type: 'burp',
+      startAt: at(29, 5, 20),
+      endAt: at(29, 5, 25),
+      details: { result: 'good', count: 1, spitUp: 'none' },
+      linkedEntryId: feedId,
+    })
+    const otherId = await diaper(at(29, 6))
+
+    const deleted = await deleteEntryWithLinked(feedId)
+    expect(deleted.map((e) => e.id)).toEqual([feedId, burpId])
+    expect((await db.entries.toArray()).map((e) => e.id)).toEqual([otherId])
+
+    await restoreEntries(deleted)
+    expect((await db.entries.toArray()).map((e) => e.id).sort()).toEqual(
+      [feedId, burpId, otherId].sort(),
+    )
+    expect((await db.entries.get(burpId))?.linkedEntryId).toBe(feedId)
+  })
+
+  it('deleting a missing entry does nothing', async () => {
+    expect(await deleteEntryWithLinked(999)).toEqual([])
   })
 })

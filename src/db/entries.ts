@@ -76,3 +76,23 @@ export async function entriesForDay<T extends EntryType = EntryType>(
     : await db.entries.where('startAt').between(start, end).toArray()
   return rows as EntryOfType<T>[]
 }
+
+/**
+ * Deletes an entry and the burps linked to it, in one transaction. Returns the deleted rows,
+ * so Undo can put them back with `restoreEntries`.
+ */
+export async function deleteEntryWithLinked(id: number): Promise<Entry[]> {
+  return db.transaction('rw', db.entries, async () => {
+    const entry = await db.entries.get(id)
+    if (!entry) return []
+    const linked = await db.entries.filter((e) => e.linkedEntryId === id).toArray()
+    const rows = [entry, ...linked]
+    await db.entries.bulkDelete(rows.map((e) => e.id!))
+    return rows
+  })
+}
+
+/** Puts deleted (or previous versions of) entries back with their original ids. */
+export async function restoreEntries(rows: readonly Entry[]): Promise<void> {
+  await db.entries.bulkPut([...rows])
+}

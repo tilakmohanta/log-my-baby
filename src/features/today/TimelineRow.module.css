@@ -1,0 +1,113 @@
+.item {
+  position: relative;
+  flex: 0 0 auto;
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.child {
+  margin-left: 28px;
+}
+
+/* Revealed behind the row while it is swiped left. */
+.behind {
+  position: absolute;
+  inset: 0;
+  padding-right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background: var(--stop);
+  color: var(--on-stop);
+  font-size: var(--fs-md);
+  font-weight: 800;
+}
+
+.row {
+  position: relative;
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  touch-action: pan-y;
+  transition: transform 0.18s ease-out;
+}
+
+.child .row {
+  background: var(--surface-sunken);
+}
+
+.row:active {
+  background: var(--surface-2);
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+}
+
+.feed {
+  background: var(--feed);
+}
+
+.burp {
+  background: var(--burp);
+}
+
+.diaper {
+  background: var(--diaper);
+}
+
+.sleep {
+  background: var(--sleep);
+}
+
+.vitd {
+  background: var(--vitd);
+}
+
+.other {
+  background: var(--text-muted);
+}
+
+.time {
+  flex: 0 0 74px;
+  font-size: var(--fs-sm2);
+  font-weight: 800;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: var(--fs-md2);
+  font-weight: 800;
+}
+
+.title,
+.detail {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.detail {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}

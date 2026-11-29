@@ -65,6 +65,9 @@ export function HomeScreen() {
     navigate(path)
   }
 
+  /** Long-press: S11 with the type picked, to log something that already happened. */
+  const addPast = (type: string) => () => navigate(`/entry/new?type=${type}`)
+
   const givenAt = data?.vitaminDGivenAt ?? null
   const vitamin = useVitaminD(settings?.vitaminDDose ?? '', givenAt)
 
@@ -117,7 +120,11 @@ export function HomeScreen() {
           {data && vitStatus === 'due' && <VitaminDBanner onMarkGiven={vitamin.log} />}
 
           {runningFeed ? (
-            <FeedStopButton feed={runningFeed} onStop={() => void stopFeed(runningFeed)} />
+            <FeedStopButton
+              feed={runningFeed}
+              onStop={() => void stopFeed(runningFeed)}
+              onLongPress={addPast('feed')}
+            />
           ) : (
             <BigButton
               tone="feed"
@@ -125,6 +132,7 @@ export function HomeScreen() {
               title="Feeding"
               subtitle="Tap to start timer"
               onClick={() => navigate('/feeding')}
+              onLongPress={addPast('feed')}
             />
           )}
           <BigButton
@@ -133,9 +141,14 @@ export function HomeScreen() {
             title="Diaper"
             subtitle="Quick log"
             onClick={() => navigate('/diaper')}
+            onLongPress={addPast('diaper')}
           />
           {runningSleep ? (
-            <SleepStopButton sleep={runningSleep} onStop={() => void stopSleep(runningSleep)} />
+            <SleepStopButton
+              sleep={runningSleep}
+              onStop={() => void stopSleep(runningSleep)}
+              onLongPress={addPast('sleep')}
+            />
           ) : (
             <BigButton
               tone="sleep"
@@ -144,10 +157,15 @@ export function HomeScreen() {
               subtitle="Tap to start timer"
               disabled={!data}
               onClick={() => void startTimer(() => startSleep(), '/sleep')}
+              onLongPress={addPast('sleep')}
             />
           )}
           {runningBurp ? (
-            <BurpRunningButton burp={runningBurp} onOpen={() => navigate('/burp')} />
+            <BurpRunningButton
+              burp={runningBurp}
+              onOpen={() => navigate('/burp')}
+              onLongPress={addPast('burp')}
+            />
           ) : (
             <BigButton
               tone="burp"
@@ -156,6 +174,7 @@ export function HomeScreen() {
               subtitle="Tap to start timer"
               disabled={!data}
               onClick={() => void startTimer(() => startBurp(), '/burp')}
+              onLongPress={addPast('burp')}
             />
           )}
           <BigButton
@@ -164,6 +183,7 @@ export function HomeScreen() {
             title="Vitamin D"
             subtitle={givenAt !== null ? `Given ${formatClock(givenAt)} ✓` : 'Tap to log dose'}
             onClick={vitamin.log}
+            onLongPress={addPast('vitd')}
             disabled={!data}
           />
           <BigButton
@@ -171,7 +191,8 @@ export function HomeScreen() {
             icon={<PlusIcon size={30} strokeWidth={2.2} />}
             title="Other"
             subtitle="Pump, bath, note"
-            onClick={() => navigate('/other')}
+            onClick={() => navigate('/entry/new?type=other')}
+            onLongPress={addPast('other')}
           />
         </section>
       </div>

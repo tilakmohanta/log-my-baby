@@ -19,6 +19,8 @@
   --surface: #1d2030;
   --surface-2: #262a3d;
   --surface-3: #33384f;
+  /* S10 timeline: a burp row indented under its feed */
+  --surface-sunken: #191c2a;
   --border-dash: #3a3f58;
   --ring-track: #2b3048;
 

@@ -43,6 +43,8 @@ export default defineConfig({
   ],
   test: {
     environment: 'jsdom',
+    // The wall phone's zone; fixed so local-midnight day splits are deterministic.
+    env: { TZ: 'Asia/Kolkata' },
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
     css: { modules: { classNameStrategy: 'non-scoped' } },

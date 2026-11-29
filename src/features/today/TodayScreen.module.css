@@ -1,0 +1,144 @@
+.page {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  gap: var(--gap);
+}
+
+/* ---------- Left: day picker and totals ---------- */
+
+.summary {
+  flex: 0 0 clamp(240px, 34%, 340px);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+}
+
+.dayPicker {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dayButton {
+  width: var(--touch-min);
+  height: var(--touch-min);
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.dayButton:disabled {
+  opacity: 0.35;
+}
+
+.day {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dayTitle {
+  margin: 0;
+  font-size: var(--fs-input);
+  font-weight: 800;
+}
+
+.dayDate {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* ---------- Right: filters and entries ---------- */
+
+.list {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+}
+
+.filters {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.filter {
+  height: var(--touch-min);
+  padding: 0 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  font-size: var(--fs-sm2);
+}
+
+/* The selected filter is light, as in the mockup. */
+.filter[aria-pressed='true'] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.add {
+  width: var(--touch-min);
+  height: var(--touch-min);
+  flex: 0 0 auto;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--feed);
+  color: var(--on-accent);
+}
+
+.rows {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0 4px 0 0;
+  list-style: none;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.empty {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.empty p {
+  margin: 0;
+}
+
+.emptyTitle {
+  font-size: var(--fs-lg);
+  font-weight: 800;
+}
+
+.emptyHint {
+  font-size: var(--fs-sm2);
+  font-weight: 600;
+  color: var(--text-muted);
+}

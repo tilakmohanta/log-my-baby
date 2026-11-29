@@ -132,40 +132,6 @@
   background: var(--surface);
 }
 
-.group {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.groupLabel {
-  font-size: var(--fs-sm2);
-  font-weight: 800;
-  color: var(--text-muted);
-}
-
-.row {
-  display: flex;
-  gap: 10px;
-}
-
-.chip {
-  flex: 1 1 0;
-  min-width: 0;
-  height: 64px;
-  border: 0;
-  border-radius: var(--r-lg);
-  background: var(--surface-2);
-  color: var(--text-soft);
-  font-size: var(--fs-lg);
-  font-weight: 800;
-}
-
-.chip[aria-pressed='true'] {
-  background: var(--burp);
-  color: var(--on-burp);
-}
-
 .actions {
   margin-top: auto;
   display: flex;

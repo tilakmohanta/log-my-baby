@@ -1,0 +1,58 @@
+.grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tile {
+  min-width: 0;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-md);
+  background: var(--tile);
+  overflow: hidden;
+}
+
+.feed {
+  --tile: var(--feed-tile);
+  --soft: var(--feed-soft);
+}
+
+.diaper {
+  --tile: var(--diaper-tile);
+  --soft: var(--diaper-soft);
+}
+
+.sleep {
+  --tile: var(--sleep-tile);
+  --soft: var(--sleep-soft);
+}
+
+.vitd {
+  --tile: var(--vitd-tile);
+  --soft: var(--vitd-soft);
+}
+
+.label {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--soft);
+}
+
+.value {
+  /* A newborn's day of sleep ("16 h 45 m") must fit on one line in the narrow tile. */
+  font-size: clamp(18px, 2.3vw, var(--fs-2xl));
+  white-space: nowrap;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.detail {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--soft);
+}

@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { RouterProvider, createMemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -177,5 +177,44 @@ describe('S2 Home', () => {
     await userEvent.click(button)
     await userEvent.click(screen.getByRole('button', { name: 'Log another dose' }))
     await vi.waitFor(async () => expect(await vitaminCount()).toBe(2))
+  })
+
+  it('"+ Other" opens S11 with Other picked', async () => {
+    const router = renderHome()
+    await userEvent.click(await screen.findByRole('button', { name: /Other/ }))
+    expect(router.state.location.pathname).toBe('/entry/new')
+    expect(router.state.location.search).toBe('?type=other')
+    expect(await screen.findByRole('button', { name: 'Other' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+  })
+
+  it('long-press on Feeding opens S11 with Feeding picked, without starting a feed', async () => {
+    const router = renderHome()
+    const feeding = await screen.findByRole('button', { name: /Feeding/ })
+
+    fireEvent.pointerDown(feeding, { pointerId: 1, clientX: 10, clientY: 10 })
+    await vi.waitFor(() => expect(router.state.location.pathname).toBe('/entry/new'), {
+      timeout: 1500,
+    })
+    expect(router.state.location.search).toBe('?type=feed')
+    expect(await screen.findByRole('button', { name: 'Feeding' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    expect(await db.entries.count()).toBe(0)
+  })
+
+  it('a short tap is not a long-press', async () => {
+    const router = renderHome()
+    const diaper = await screen.findByRole('button', { name: /Diaper/ })
+    fireEvent.pointerDown(diaper, { pointerId: 1, clientX: 10, clientY: 10 })
+    fireEvent.pointerUp(diaper, { pointerId: 1, clientX: 10, clientY: 10 })
+    fireEvent.click(diaper)
+    expect(router.state.location.pathname).toBe('/diaper')
+    // The cancelled timer never fires.
+    await new Promise((r) => setTimeout(r, 700))
+    expect(router.state.location.pathname).toBe('/diaper')
   })
 })
