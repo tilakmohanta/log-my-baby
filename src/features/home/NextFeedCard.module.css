@@ -3,12 +3,25 @@
 
   height: 150px;
   flex: 0 0 auto;
+  display: flex;
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+/* The whole card is the tap target for the S9 panel. */
+.body {
+  flex: 1 1 auto;
+  min-width: 0;
   padding: 16px;
   display: flex;
   align-items: center;
   gap: 16px;
-  border-radius: var(--r-card);
-  background: var(--surface);
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
 }
 
 .soon {

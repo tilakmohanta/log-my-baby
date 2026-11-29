@@ -5,7 +5,7 @@ import { ChipGroup, type ChipOption } from '../../components/ChipGroup'
 import { IntervalPicker } from '../../components/IntervalPicker'
 import { Stepper } from '../../components/Stepper'
 import { saveFeed } from '../../db/feeds'
-import { setNextFeed } from '../../db/nextFeed'
+import { startNextFeed } from '../../db/nextFeed'
 import type {
   BottleFeedDetails,
   BreastFeedDetails,
@@ -124,12 +124,8 @@ export function FeedDetailsForm({ feed, settings, lastBottleMl, startSide }: Fee
     const trimmed = notes.trim()
     const saved: FeedEntry = { ...feed, details: buildDetails(), notes: trimmed || undefined }
     await saveFeed(saved, now)
-    await setNextFeed({
-      dueAt: nextFeedDueAt(saved, intervalMin, settings.countFrom),
-      intervalMin,
-      snoozedUntil: null,
-      off: false,
-    })
+    // A fresh round, so an early feed resets the countdown and any alert state.
+    await startNextFeed(nextFeedDueAt(saved, intervalMin, settings.countFrom), intervalMin)
     navigate(`/burp?feed=${feed.id}`, { replace: true })
   }
 

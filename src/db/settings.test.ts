@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { SAMPLE_SETTINGS } from '../test/settings'
-import { db } from './db'
+import { SETTINGS_ID, db } from './db'
 import { loadSettings, patchSettings, saveSettings } from './settings'
 
 describe('settings table', () => {
@@ -24,6 +24,13 @@ describe('settings table', () => {
     const next = await patchSettings({ units: 'oz', feedIntervalMin: 150 })
     expect(next).toEqual({ ...SAMPLE_SETTINGS, units: 'oz', feedIntervalMin: 150 })
     expect(await loadSettings()).toEqual(next)
+  })
+
+  it('fills fields added after a record was saved (e.g. alerts) with their defaults', async () => {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { alertsOn, chimeVolume, ...older } = SAMPLE_SETTINGS
+    await db.settings.put({ ...(older as typeof SAMPLE_SETTINGS), id: SETTINGS_ID })
+    expect(await loadSettings()).toEqual({ ...SAMPLE_SETTINGS, alertsOn: true, chimeVolume: 60 })
   })
 
   it('refuses to patch when nothing is saved', async () => {

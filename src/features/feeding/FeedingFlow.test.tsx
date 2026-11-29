@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { routes } from '../../app/routes'
 import { db } from '../../db/db'
 import { addEntry } from '../../db/entries'
-import { getNextFeed } from '../../db/nextFeed'
+import { getNextFeed, setNextFeed } from '../../db/nextFeed'
 import type { EntryOfType } from '../../db/types'
 import { formatClock } from '../../lib/time'
 import { useSession } from '../../store/session'
@@ -140,6 +140,32 @@ describe('Feeding flow', () => {
     const feeds = await db.entries.where('type').equals('feed').sortBy('startAt')
     expect(feeds[1].details).toMatchObject({ method: 'bottle', milk: 'pumped', amountMl: 95 })
     expect(await getNextFeed()).toMatchObject({ dueAt: NOW + 15 * M + 120 * M, intervalMin: 120 })
+  })
+
+  it('an early feed resets the countdown and its alert state on save', async () => {
+    // Not due for another hour; the last round was snoozed, dismissed and turned off.
+    await setNextFeed({
+      dueAt: NOW + 60 * M,
+      intervalMin: 180,
+      snoozedUntil: NOW + 5 * M,
+      off: true,
+      handledDueAt: NOW + 60 * M,
+    })
+    const router = renderAt('/feeding')
+    await choose(/^Bottle/)
+    vi.setSystemTime(NOW + 10 * M)
+    await userEvent.click(await screen.findByRole('button', { name: 'STOP' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Save' }))
+
+    await vi.waitFor(() => expect(router.state.location.pathname).toBe('/burp'))
+    expect(await getNextFeed()).toEqual({
+      id: 'current',
+      dueAt: NOW + 180 * M,
+      intervalMin: 180,
+      snoozedUntil: null,
+      off: false,
+      handledDueAt: null,
+    })
   })
 
   it('"Was it a bottle? Change" switches the type in the details', async () => {

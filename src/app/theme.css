@@ -104,6 +104,11 @@
   --fs-4xl: 44px;
   --fs-amount: 48px;
   --fs-timer: 96px;
+  /* "Feed due" on the S14 alert, readable from across the room */
+  --fs-alert: 88px;
+
+  /* Stacking: the feed-due alert sits above every dialog, glance mode and night dimming */
+  --z-alert: 1000;
 
   --font: 'Nunito', system-ui, sans-serif;
 

@@ -17,6 +17,8 @@ interface NextFeedCardProps {
   nextFeed: NextFeed | null
   state: NextFeedState
   startSide: BreastSide | null
+  /** Opens the S9 panel (change interval / turn off). Only offered once a round exists. */
+  onOpen?: () => void
 }
 
 function lines(nextFeed: NextFeed | null, state: NextFeedState) {
@@ -43,18 +45,18 @@ function lines(nextFeed: NextFeed | null, state: NextFeedState) {
   }
 }
 
-/** S9: the next-feed countdown card on Home. Amber when due soon, red when overdue. */
-export function NextFeedCard({ nextFeed, state, startSide }: NextFeedCardProps) {
+/**
+ * S9: the next-feed countdown card on Home. Amber when due soon, red when overdue. Tapping
+ * it opens the panel to change this round.
+ */
+export function NextFeedCard({ nextFeed, state, startSide, onOpen }: NextFeedCardProps) {
   const { ring, label, main, sub } = lines(nextFeed, state)
   const percent = Math.round(state.progress * 100)
   const side = startSide === 'left' ? 'Left' : startSide === 'right' ? 'Right' : null
+  const tappable = Boolean(nextFeed && onOpen)
 
-  return (
-    <section
-      aria-label="Next feed"
-      className={[styles.card, styles[state.status]].join(' ')}
-      data-status={state.status}
-    >
+  const body = (
+    <>
       <svg
         className={styles.ring}
         width="112"
@@ -85,6 +87,22 @@ export function NextFeedCard({ nextFeed, state, startSide }: NextFeedCardProps) 
         <span className={styles.sub}>{sub}</span>
         {side && <span className={styles.side}>Start with: {side}</span>}
       </div>
+    </>
+  )
+
+  return (
+    <section
+      aria-label="Next feed"
+      className={[styles.card, styles[state.status]].join(' ')}
+      data-status={state.status}
+    >
+      {tappable ? (
+        <button type="button" className={styles.body} aria-haspopup="dialog" onClick={onOpen}>
+          {body}
+        </button>
+      ) : (
+        <div className={styles.body}>{body}</div>
+      )}
     </section>
   )
 }

@@ -1,0 +1,81 @@
+/* S14: above everything, including glance mode and night dimming; always full strength. */
+.overlay {
+  --accent: var(--vitd);
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-alert);
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--gap);
+  background: var(--vitd-tile);
+}
+
+.overdue {
+  --accent: var(--stop);
+
+  background: var(--stop-tile);
+}
+
+.content {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-alert);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.lastFed {
+  margin: 0;
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.status {
+  margin: 0;
+  font-size: var(--fs-3xl);
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.actions {
+  flex: 0 0 auto;
+  display: flex;
+  gap: var(--gap-sm);
+}
+
+.dismiss,
+.snooze,
+.start {
+  flex: 1 1 0;
+  height: 72px;
+  min-height: var(--touch-min);
+  border: 0;
+  border-radius: var(--r-btn);
+  font-size: var(--fs-btn);
+  font-weight: 800;
+}
+
+.dismiss,
+.snooze {
+  background: var(--surface-2);
+  color: var(--text-soft);
+}
+
+.start {
+  flex-grow: 1.6;
+  background: var(--feed);
+  color: var(--on-accent);
+}

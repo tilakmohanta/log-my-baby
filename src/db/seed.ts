@@ -5,7 +5,7 @@
 import { atLocalTime } from '../lib/time'
 import { db } from './db'
 import { addEntry } from './entries'
-import { setNextFeed } from './nextFeed'
+import { startNextFeed } from './nextFeed'
 import { loadSettings, saveSettings } from './settings'
 import { DEFAULT_SETTINGS, type DiaperDetails, type Settings } from './types'
 
@@ -127,11 +127,18 @@ export async function seedDemoDay(now = Date.now()): Promise<void> {
       details: { name: 'Vitamin D', dose: settings.vitaminDDose },
     })
 
-    await setNextFeed({
-      dueAt: latestFeedStart + interval,
-      intervalMin: settings.feedIntervalMin,
-      snoozedUntil: null,
-      off: false,
-    })
+    await startNextFeed(latestFeedStart + interval, settings.feedIntervalMin)
   })
+}
+
+/**
+ * DEV ONLY: makes the next feed due in `minutes` (a fresh round, so the alert fires), to test
+ * S14 without waiting hours. Loaded from main.tsx when the URL has `?due` or `?due=N`.
+ */
+export async function makeFeedDueSoon(minutes = 1, now = Date.now()): Promise<void> {
+  const settings = await loadSettings()
+  await startNextFeed(
+    now + minutes * MIN,
+    settings?.feedIntervalMin ?? DEFAULT_SETTINGS.feedIntervalMin,
+  )
 }

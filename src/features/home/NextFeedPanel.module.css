@@ -1,0 +1,74 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 55%);
+}
+
+.dialog {
+  width: min(640px, calc(100% - 32px));
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--gap);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-title);
+  font-weight: 800;
+}
+
+.preview {
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  color: var(--feed);
+}
+
+.actions {
+  display: flex;
+  gap: var(--gap-sm);
+}
+
+.off,
+.cancel,
+.save {
+  flex: 1 1 0;
+  height: var(--touch-min);
+  border: 0;
+  border-radius: var(--r-lg);
+  font-size: var(--fs-lg);
+  font-weight: 800;
+}
+
+.off {
+  flex-grow: 1.4;
+  background: var(--stop-tile);
+  color: var(--stop-soft);
+}
+
+.off:disabled {
+  opacity: 0.6;
+}
+
+.cancel {
+  background: var(--surface-2);
+  color: var(--text-soft);
+}
+
+.save {
+  background: var(--feed);
+  color: var(--on-accent);
+}

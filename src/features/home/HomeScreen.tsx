@@ -1,4 +1,4 @@
-import { useCallback } from 'react'
+import { useCallback, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { BottleIcon } from '../../assets/icons/BottleIcon'
 import { BurpIcon } from '../../assets/icons/BurpIcon'
@@ -19,6 +19,7 @@ import { loadHomeData } from './homeData'
 import styles from './HomeScreen.module.css'
 import { LastTiles } from './LastTiles'
 import { NextFeedCard } from './NextFeedCard'
+import { NextFeedPanel } from './NextFeedPanel'
 import { ActiveTimerBanner, FeedStopButton } from './ActiveTimerBanner'
 import { getNextFeedState } from './nextFeedState'
 import { nextStartSide } from '../feeding/startSide'
@@ -36,6 +37,7 @@ export function HomeScreen() {
   const wakeLock = useSession((s) => s.wakeLock)
   const stopFeed = useStopFeed()
   const now = useNow(TICK_MS)
+  const [panelOpen, setPanelOpen] = useState(false)
 
   // Re-subscribe at local midnight so "given today" moves to the new day.
   const dayStart = localDayBounds(now).start
@@ -67,6 +69,7 @@ export function HomeScreen() {
               nextFeed={data.nextFeed}
               state={getNextFeedState(data.nextFeed, now, settings.alertLeadMin)}
               startSide={nextStartSide(data.lastBreastFeed)}
+              onOpen={() => setPanelOpen(true)}
             />
             <LastTiles
               data={data}
@@ -142,6 +145,10 @@ export function HomeScreen() {
           />
         </section>
       </div>
+
+      {panelOpen && data?.nextFeed && (
+        <NextFeedPanel nextFeed={data.nextFeed} onClose={() => setPanelOpen(false)} />
+      )}
 
       {vitamin.confirming && givenAt !== null && (
         <ConfirmDialog

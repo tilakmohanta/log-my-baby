@@ -4,6 +4,7 @@ import { agePreview } from '../../lib/age'
 import { fromBirthAt } from '../../lib/birth'
 import { useNow } from '../../lib/useNow'
 import { useSettings } from '../../store/settings'
+import { AlertFields } from './fields/AlertFields'
 import { BabyFields } from './fields/BabyFields'
 import { babyFormFrom, validateBabyForm, type BabyForm } from './fields/babyForm'
 import { FeedingFields } from './fields/FeedingFields'
@@ -12,7 +13,7 @@ import { ReminderFields } from './fields/ReminderFields'
 import fieldStyles from './fields/fields.module.css'
 import styles from './SettingsScreen.module.css'
 
-const GROUPS = ['Baby', 'Feeding', 'Reminders', 'Display'] as const
+const GROUPS = ['Baby', 'Feeding', 'Alerts', 'Reminders', 'Display'] as const
 type Group = (typeof GROUPS)[number]
 
 /** S12 — every Setup field, grouped. Each change is saved right away. */
@@ -49,6 +50,7 @@ export function SettingsScreen() {
         <h2 className={styles.title}>{group}</h2>
         {group === 'Baby' && <BabySettingsForm settings={settings} onSave={save} />}
         {group === 'Feeding' && <FeedingFields value={settings} onChange={save} />}
+        {group === 'Alerts' && <AlertFields value={settings} onChange={save} />}
         {group === 'Reminders' && <ReminderFields value={settings} onChange={save} />}
         {group === 'Display' && (
           <div className={fieldStyles.section}>

@@ -6,7 +6,7 @@ import { routes } from '../../app/routes'
 import { SnackbarHost } from '../../components/SnackbarHost'
 import { db } from '../../db/db'
 import { addEntry } from '../../db/entries'
-import { setNextFeed } from '../../db/nextFeed'
+import { getNextFeed, startNextFeed } from '../../db/nextFeed'
 import { formatClock } from '../../lib/time'
 import { useSession } from '../../store/session'
 import { useSnackbar } from '../../store/snackbar'
@@ -60,7 +60,7 @@ describe('S2 Home', () => {
 
   it('shows the name, age, countdown and "Last" tiles from the database', async () => {
     await seedFeedAndDiaper()
-    await setNextFeed({ dueAt: NOW + 102 * M, intervalMin: 180, snoozedUntil: null, off: false })
+    await startNextFeed(NOW + 102 * M, 180)
     renderHome()
 
     expect(screen.getByRole('heading', { name: 'Aaru' })).toBeInTheDocument()
@@ -79,15 +79,43 @@ describe('S2 Home', () => {
   })
 
   it('turns the card amber 15 minutes before and red when overdue', async () => {
-    await setNextFeed({ dueAt: NOW + 10 * M, intervalMin: 180, snoozedUntil: null, off: false })
+    await startNextFeed(NOW + 10 * M, 180)
     renderHome()
     const card = await screen.findByRole('region', { name: 'Next feed' })
     expect(card).toHaveAttribute('data-status', 'soon')
 
-    await setNextFeed({ dueAt: NOW - 10 * M, intervalMin: 180, snoozedUntil: null, off: false })
+    await startNextFeed(NOW - 10 * M, 180)
     await vi.waitFor(() => expect(card).toHaveAttribute('data-status', 'overdue'))
     expect(within(card).getByText('OVERDUE BY')).toBeInTheDocument()
     expect(within(card).getByText('10 m')).toBeInTheDocument()
+  })
+
+  it('S9: tapping the card changes this round to 2 h, or turns it off', async () => {
+    // Due in 1 h on a 3 h interval, so the feed started 2 h ago.
+    await startNextFeed(NOW + 60 * M, 180)
+    renderHome()
+    const card = await screen.findByRole('region', { name: 'Next feed' })
+
+    await userEvent.click(within(card).getByRole('button'))
+    let panel = screen.getByRole('dialog', { name: 'Next feed' })
+    await userEvent.click(within(panel).getByRole('button', { name: '2 h' }))
+    expect(panel).toHaveTextContent(`Due ${formatClock(NOW)}`)
+    await userEvent.click(within(panel).getByRole('button', { name: 'Save' }))
+
+    await vi.waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    expect(await getNextFeed()).toMatchObject({ dueAt: NOW, intervalMin: 120, off: false })
+
+    await userEvent.click(within(card).getByRole('button'))
+    panel = screen.getByRole('dialog', { name: 'Next feed' })
+    await userEvent.click(within(panel).getByRole('button', { name: 'Turn off this round' }))
+    await vi.waitFor(() => expect(card).toHaveAttribute('data-status', 'off'))
+    expect(await getNextFeed()).toMatchObject({ off: true })
+  })
+
+  it('S9: the card is not tappable before any feed is logged', async () => {
+    renderHome()
+    const card = await screen.findByRole('region', { name: 'Next feed' })
+    expect(within(card).queryByRole('button')).not.toBeInTheDocument()
   })
 
   it('opens the placeholder screens from the grid', async () => {

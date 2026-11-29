@@ -25,6 +25,32 @@
   text-transform: none;
 }
 
+/* Label column + control, lined up with ChipGroup's inline layout. */
+.labelledRow {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+}
+
+.rowLabel {
+  flex: 0 0 170px;
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.testButton {
+  height: var(--touch-min);
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  color: var(--text-soft);
+  font-size: var(--fs-md2);
+  font-weight: 800;
+}
+
 .note {
   margin: 0;
   font-size: var(--fs-sm);

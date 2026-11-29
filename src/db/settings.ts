@@ -1,12 +1,13 @@
 import { SETTINGS_ID, db } from './db'
-import type { Settings } from './types'
+import { DEFAULT_SETTINGS, type Settings } from './types'
 
 export async function loadSettings(): Promise<Settings | null> {
   const row = await db.settings.get(SETTINGS_ID)
   if (!row) return null
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { id, ...settings } = row
-  return settings
+  // Records saved by older versions lack newer fields; fill those with the defaults.
+  return { ...DEFAULT_SETTINGS, ...settings }
 }
 
 export async function saveSettings(settings: Settings): Promise<void> {

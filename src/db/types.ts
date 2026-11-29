@@ -17,7 +17,12 @@ export interface Settings {
   vitaminDDose: string
   nightStartMin: number
   nightEndMin: number
+  /** Home card turns amber this many minutes before the feed is due. */
   alertLeadMin: number
+  /** S14 feed-due alert on/off. */
+  alertsOn: boolean
+  /** Chime volume, 0–100. */
+  chimeVolume: number
   glanceDelaySec: number
   lastBackupAt: number | null
 }
@@ -35,6 +40,8 @@ export const DEFAULT_SETTINGS: Omit<Settings, keyof BabySettings> = {
   nightStartMin: 20 * 60,
   nightEndMin: 7 * 60,
   alertLeadMin: 15,
+  alertsOn: true,
+  chimeVolume: 60,
   glanceDelaySec: 60,
   lastBackupAt: null,
 }
@@ -162,4 +169,6 @@ export interface NextFeed {
   snoozedUntil: number | null
   /** Turned off for this round. */
   off: boolean
+  /** The due time whose alert was dismissed or started; it never fires again. */
+  handledDueAt: number | null
 }

@@ -12,6 +12,7 @@ function next(dueInMin: number, extra: Partial<NextFeed> = {}): NextFeed {
     intervalMin: 180,
     snoozedUntil: null,
     off: false,
+    handledDueAt: null,
     ...extra,
   }
 }
