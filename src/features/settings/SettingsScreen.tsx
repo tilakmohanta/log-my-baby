@@ -7,13 +7,13 @@ import { useSettings } from '../../store/settings'
 import { AlertFields } from './fields/AlertFields'
 import { BabyFields } from './fields/BabyFields'
 import { babyFormFrom, validateBabyForm, type BabyForm } from './fields/babyForm'
+import { DataFields } from './fields/DataFields'
+import { DisplayFields } from './fields/DisplayFields'
 import { FeedingFields } from './fields/FeedingFields'
-import { NightFields } from './fields/NightFields'
 import { ReminderFields } from './fields/ReminderFields'
-import fieldStyles from './fields/fields.module.css'
 import styles from './SettingsScreen.module.css'
 
-const GROUPS = ['Baby', 'Feeding', 'Alerts', 'Reminders', 'Display'] as const
+const GROUPS = ['Baby', 'Feeding', 'Alerts', 'Reminders', 'Display', 'Data'] as const
 type Group = (typeof GROUPS)[number]
 
 /** S12 — every Setup field, grouped. Each change is saved right away. */
@@ -52,14 +52,8 @@ export function SettingsScreen() {
         {group === 'Feeding' && <FeedingFields value={settings} onChange={save} />}
         {group === 'Alerts' && <AlertFields value={settings} onChange={save} />}
         {group === 'Reminders' && <ReminderFields value={settings} onChange={save} />}
-        {group === 'Display' && (
-          <div className={fieldStyles.section}>
-            <NightFields value={settings} onChange={save} />
-            <p className={fieldStyles.note}>
-              The screen dims during these hours. The feed-due alert still shows at full strength.
-            </p>
-          </div>
-        )}
+        {group === 'Display' && <DisplayFields value={settings} onChange={save} />}
+        {group === 'Data' && <DataFields settings={settings} />}
       </div>
     </section>
   )

@@ -26,3 +26,9 @@
   background: var(--surface-2);
   color: var(--text);
 }
+
+/* Wake-lock warning sits at the bottom of the rail. */
+.warning {
+  margin-top: auto;
+  margin-bottom: 6px;
+}

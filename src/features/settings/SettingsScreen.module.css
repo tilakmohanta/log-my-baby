@@ -7,9 +7,12 @@
 
 .aside {
   flex: 0 0 190px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
+  /* Six groups are a little taller than 412 px: scroll rather than clip the last one. */
+  overflow-y: auto;
 }
 
 .heading {

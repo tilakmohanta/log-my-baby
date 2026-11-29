@@ -1,0 +1,68 @@
+/* S15: very dark, low brightness, readable from across the room. */
+.glance {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-glance);
+  background: var(--glance-bg);
+}
+
+.tap {
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--glance-text);
+  cursor: default;
+}
+
+.tap:focus-visible {
+  box-shadow: none;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  transition: transform 2s ease;
+}
+
+.label {
+  font-size: calc(var(--fs-glance-small) * var(--readout-scale));
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--glance-muted);
+}
+
+.countdown {
+  font-size: calc(var(--fs-glance) * var(--readout-scale));
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.lastFed {
+  margin-top: 10px;
+  font-size: calc(var(--fs-glance-line) * var(--readout-scale));
+  font-weight: 700;
+}
+
+.running {
+  font-size: calc(var(--fs-glance-small) * var(--readout-scale));
+  font-weight: 700;
+  color: var(--glance-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.warning {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  opacity: 0.6;
+}

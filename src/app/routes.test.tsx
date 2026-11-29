@@ -7,7 +7,10 @@ import { SAMPLE_SETTINGS, resetSettings } from '../test/settings'
 
 vi.mock('../lib/audio', () => ({ unlockAudio: vi.fn(async () => true) }))
 vi.mock('../lib/storage', () => ({ requestPersistentStorage: vi.fn(async () => true) }))
-vi.mock('../lib/wakeLock', () => ({ requestWakeLock: vi.fn(async () => 'active') }))
+vi.mock('../lib/wakeLock', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../lib/wakeLock')>()),
+  requestWakeLock: vi.fn(async () => 'active'),
+}))
 
 describe('routing', () => {
   beforeEach(async () => {

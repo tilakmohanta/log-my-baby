@@ -57,3 +57,64 @@
   font-weight: 600;
   color: var(--text-muted);
 }
+
+/* S12 Data */
+.dataLine {
+  margin: 0;
+  font-size: var(--fs-md2);
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.dataLine strong {
+  color: var(--text);
+  font-weight: 800;
+}
+
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-sm);
+}
+
+label.testButton {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+label.testButton:focus-within {
+  box-shadow: var(--focus-ring);
+}
+
+/* Visually hidden but still reachable by keyboard and screen readers. */
+.fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.error {
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--stop);
+}
+
+.warningBox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 10px 16px;
+  border-radius: var(--r-md);
+  background: var(--vitd-tile);
+  color: var(--vitd-soft);
+  font-size: var(--fs-md);
+  font-weight: 700;
+}
+
+.warningBox > span {
+  flex: 1 1 auto;
+}

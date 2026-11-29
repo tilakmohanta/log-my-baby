@@ -8,6 +8,8 @@ export type WakeLockStatus = 'idle' | 'active' | 'released' | 'unsupported' | 'd
 type StatusListener = (status: WakeLockStatus) => void
 
 let sentinel: WakeLockSentinel | null = null
+/** Set by installWakeLockReacquire: called when the lock is released, after the status. */
+let onReleased: (() => void) | null = null
 
 export function isWakeLockSupported(): boolean {
   return typeof navigator !== 'undefined' && 'wakeLock' in navigator && !!navigator.wakeLock
@@ -29,6 +31,7 @@ export async function requestWakeLock(onStatus?: StatusListener): Promise<WakeLo
     lock.addEventListener('release', () => {
       if (sentinel === lock) sentinel = null
       onStatus?.('released')
+      onReleased?.()
     })
     onStatus?.('active')
     return 'active'
@@ -41,19 +44,37 @@ export async function requestWakeLock(onStatus?: StatusListener): Promise<WakeLo
 
 /**
  * Re-requests the wake lock whenever the page becomes visible again, as long as
- * `shouldHold()` is true (i.e. the user has passed "Tap to start"). Returns a cleanup.
+ * `shouldHold()` is true (i.e. the user has passed "Tap to start"). If the browser drops the
+ * lock while the page is still visible (e.g. a battery policy), it retries once; the retry
+ * allowance comes back each time the page becomes visible. Returns a cleanup.
  */
 export function installWakeLockReacquire(
   shouldHold: () => boolean,
   onStatus?: StatusListener,
 ): () => void {
+  let retried = false
   const handler = () => {
     if (document.visibilityState === 'visible' && shouldHold()) {
+      retried = false
       void requestWakeLock(onStatus)
     }
   }
+  const released = () => {
+    if (retried || document.visibilityState !== 'visible' || !shouldHold()) return
+    retried = true
+    void requestWakeLock(onStatus)
+  }
+  onReleased = released
   document.addEventListener('visibilitychange', handler)
-  return () => document.removeEventListener('visibilitychange', handler)
+  return () => {
+    document.removeEventListener('visibilitychange', handler)
+    if (onReleased === released) onReleased = null
+  }
+}
+
+/** Whether the screen may turn off: the lock is missing while the app should hold it. */
+export function isWakeLockLost(status: WakeLockStatus): boolean {
+  return status === 'released' || status === 'denied' || status === 'unsupported'
 }
 
 /** Test helper: forget the current sentinel. */

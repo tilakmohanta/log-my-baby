@@ -85,13 +85,47 @@ describe('wakeLock', () => {
     await vi.waitFor(() => expect(request).toHaveBeenCalledTimes(1))
 
     // Browser releases the lock when hidden; coming back must request it again.
+    setVisibility('hidden')
     await sentinel.release()
     sentinel.released = false
+    expect(request).toHaveBeenCalledTimes(1)
     setVisibility('visible')
     await vi.waitFor(() => expect(request).toHaveBeenCalledTimes(2))
 
     cleanup()
     setVisibility('visible')
     expect(request).toHaveBeenCalledTimes(2)
+  })
+
+  it('retries once when the lock is dropped while the page is visible', async () => {
+    const sentinels: FakeSentinel[] = []
+    const request = vi.fn(async () => {
+      const s = new FakeSentinel()
+      sentinels.push(s)
+      return s
+    })
+    mockWakeLock(request)
+    const statuses: WakeLockStatus[] = []
+    const cleanup = installWakeLockReacquire(
+      () => true,
+      (s) => statuses.push(s),
+    )
+    setVisibility('visible')
+    await vi.waitFor(() => expect(request).toHaveBeenCalledTimes(1))
+
+    // e.g. a battery policy drops it while visible → one retry.
+    await sentinels[0].release()
+    await vi.waitFor(() => expect(request).toHaveBeenCalledTimes(2))
+
+    // Dropped again: no endless loop; the status stays "released" for the warning icon.
+    await sentinels[1].release()
+    await Promise.resolve()
+    expect(request).toHaveBeenCalledTimes(2)
+    expect(statuses.at(-1)).toBe('released')
+
+    // Becoming visible again restores the retry.
+    setVisibility('visible')
+    await vi.waitFor(() => expect(request).toHaveBeenCalledTimes(3))
+    cleanup()
   })
 })

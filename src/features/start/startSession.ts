@@ -9,11 +9,11 @@ import { useSession } from '../../store/session'
  * here blocks the app from starting; statuses are filled in as the promises settle.
  */
 export function startSession(): void {
-  const { markStarted, setAudioUnlocked, setWakeLock } = useSession.getState()
+  const { markStarted, setAudioUnlocked, setWakeLock, setStoragePersistent } = useSession.getState()
 
   void unlockAudio().then(setAudioUnlocked)
   void requestWakeLock(setWakeLock)
-  void requestPersistentStorage()
+  void requestPersistentStorage().then(setStoragePersistent)
 
   markStarted()
 }

@@ -1,0 +1,13 @@
+/* No box of its own: screens lay out as before; it only carries data-night / data-big-text. */
+.wrapper {
+  display: contents;
+}
+
+/* Night dimming: a black layer over the UI that never blocks touches. */
+.dim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dim);
+  background: var(--night-dim);
+  pointer-events: none;
+}

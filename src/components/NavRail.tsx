@@ -5,6 +5,7 @@ import { HomeIcon } from '../assets/icons/HomeIcon'
 import { SettingsIcon } from '../assets/icons/SettingsIcon'
 import { TodayIcon } from '../assets/icons/TodayIcon'
 import styles from './NavRail.module.css'
+import { WakeLockWarning } from './WakeLockWarning'
 
 interface RailItem {
   to: string
@@ -31,6 +32,7 @@ export function NavRail() {
           <span>{label}</span>
         </NavLink>
       ))}
+      <WakeLockWarning className={styles.warning} />
     </nav>
   )
 }

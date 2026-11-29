@@ -132,10 +132,48 @@
   /* "Feed due" on the S14 alert, readable from across the room */
   --fs-alert: 88px;
 
+  /* S15 glance mode: very dark, low-contrast warm text */
+  --glance-bg: #07080c;
+  --glance-text: #b3ab9c;
+  --glance-muted: #6e6a62;
+  --fs-glance: 132px;
+  --fs-glance-line: 30px;
+  --fs-glance-small: 20px;
+
+  /* Night dimming: a black layer over the UI (alerts stay above it) */
+  --night-dim: rgb(0 0 0 / 40%);
+
+  /* Big-text mode scales the key readouts (next feed, "Last" tiles, running timers) */
+  --readout-scale: 1;
+
   /* Stacking: the feed-due alert sits above every dialog, glance mode and night dimming */
+  --z-dim: 900;
+  --z-glance: 950;
   --z-alert: 1000;
 
   --font: 'Nunito', system-ui, sans-serif;
 
   --focus-ring: 0 0 0 3px var(--feed);
+}
+
+/*
+ * Night dimming: softer, darker text and accents under the dim layer. Set on the wrapper
+ * around the screens (ActivityLayout); the feed-due alert sits outside it, at full strength.
+ */
+[data-night='true'] {
+  --text: #d6d0c6;
+  --text-soft: #a9a597;
+  --text-muted: #878a99;
+  --feed: #6f9ad0;
+  --diaper: #6aae86;
+  --sleep: #9086cc;
+  --burp: #59aaa5;
+  --vitd: #c79d52;
+  --stop: #cf6458;
+  --glance-text: #8c8579;
+  --glance-muted: #57544e;
+}
+
+[data-big-text='true'] {
+  --readout-scale: 1.2;
 }

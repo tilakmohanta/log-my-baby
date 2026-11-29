@@ -1,6 +1,8 @@
 export type Gender = 'girl' | 'boy' | 'unspecified'
 export type CountFrom = 'start' | 'end'
 export type MilkUnits = 'ml' | 'oz'
+/** Night dimming: during the night hours, all the time, or never. */
+export type NightDimMode = 'auto' | 'always' | 'off'
 
 /** The one settings record (SPEC §6). Times of day are minutes after local midnight. */
 export interface Settings {
@@ -17,6 +19,9 @@ export interface Settings {
   vitaminDDose: string
   nightStartMin: number
   nightEndMin: number
+  nightDim: NightDimMode
+  /** Larger next-feed, "Last" and running-timer readouts. */
+  bigText: boolean
   /** Home card turns amber this many minutes before the feed is due. */
   alertLeadMin: number
   /** S14 feed-due alert on/off. */
@@ -24,6 +29,7 @@ export interface Settings {
   /** Chime volume, 0–100. */
   chimeVolume: number
   glanceDelaySec: number
+  /** When the last daily automatic backup was downloaded (UTC ms). */
   lastBackupAt: number | null
 }
 
@@ -39,6 +45,8 @@ export const DEFAULT_SETTINGS: Omit<Settings, keyof BabySettings> = {
   vitaminDDose: '',
   nightStartMin: 20 * 60,
   nightEndMin: 7 * 60,
+  nightDim: 'auto',
+  bigText: false,
   alertLeadMin: 15,
   alertsOn: true,
   chimeVolume: 60,
