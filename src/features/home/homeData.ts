@@ -5,6 +5,7 @@ import { lastGivenToday } from './vitaminD'
 
 export interface HomeData {
   lastFeed: EntryOfType<'feed'> | null
+  runningFeed: EntryOfType<'feed'> | null
   lastBreastFeed: BreastFeedDetails | null
   lastDiaper: EntryOfType<'diaper'> | null
   lastSleep: EntryOfType<'sleep'> | null
@@ -15,18 +16,28 @@ export interface HomeData {
 
 /** Everything Home shows, for the local day containing `dayTs`. Used as a live query. */
 export async function loadHomeData(dayTs: number): Promise<HomeData> {
-  const [lastFeed, lastBreast, lastDiaper, lastSleep, runningSleep, medicine, nextFeed] =
-    await Promise.all([
-      latestEntry('feed', { completedOnly: true }),
-      latestEntry('feed', { completedOnly: true, where: (e) => e.details.method === 'breast' }),
-      latestEntry('diaper'),
-      latestEntry('sleep', { completedOnly: true }),
-      runningEntry('sleep'),
-      entriesForDay(dayTs, 'medicine'),
-      getNextFeed(),
-    ])
+  const [
+    lastFeed,
+    runningFeed,
+    lastBreast,
+    lastDiaper,
+    lastSleep,
+    runningSleep,
+    medicine,
+    nextFeed,
+  ] = await Promise.all([
+    latestEntry('feed', { completedOnly: true }),
+    runningEntry('feed'),
+    latestEntry('feed', { completedOnly: true, where: (e) => e.details.method === 'breast' }),
+    latestEntry('diaper'),
+    latestEntry('sleep', { completedOnly: true }),
+    runningEntry('sleep'),
+    entriesForDay(dayTs, 'medicine'),
+    getNextFeed(),
+  ])
   return {
     lastFeed: lastFeed ?? null,
+    runningFeed: runningFeed ?? null,
     lastBreastFeed: lastBreast?.details.method === 'breast' ? lastBreast.details : null,
     lastDiaper: lastDiaper ?? null,
     lastSleep: lastSleep ?? null,

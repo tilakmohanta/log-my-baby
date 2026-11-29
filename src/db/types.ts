@@ -51,11 +51,20 @@ export interface PausedInterval {
   endAt?: number
 }
 
+/** One stretch on one breast; it lasts until the next segment starts (or the feed ends). */
+export interface SideSegment {
+  side: BreastSide
+  startAt: number
+}
+
 export interface BreastFeedDetails {
   method: 'breast'
+  /** Filled in when the timer stops (and editable in S4); 0 while it runs. */
   leftSec: number
   rightSec: number
   lastSide: BreastSide
+  /** Side switches recorded by the live timer; the first starts at the entry's startAt. */
+  segments: SideSegment[]
   topUp: 'none' | 'pumped' | 'formula'
   topUpMl: number
   pausedIntervals: PausedInterval[]

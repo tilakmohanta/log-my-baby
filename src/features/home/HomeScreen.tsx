@@ -9,6 +9,7 @@ import { SunIcon } from '../../assets/icons/SunIcon'
 import { BigButton } from '../../components/BigButton'
 import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { formatAge, getAge } from '../../lib/age'
+import { useStopFeed } from '../feeding/useStopFeed'
 import { formatClock, localDayBounds } from '../../lib/time'
 import { useLiveQuery } from '../../lib/useLiveQuery'
 import { useNow } from '../../lib/useNow'
@@ -18,8 +19,9 @@ import { loadHomeData } from './homeData'
 import styles from './HomeScreen.module.css'
 import { LastTiles } from './LastTiles'
 import { NextFeedCard } from './NextFeedCard'
+import { ActiveTimerBanner, FeedStopButton } from './ActiveTimerBanner'
 import { getNextFeedState } from './nextFeedState'
-import { nextStartSide } from './startSide'
+import { nextStartSide } from '../feeding/startSide'
 import { useVitaminD } from './useVitaminD'
 import { VitaminDBanner } from './VitaminDBanner'
 import { vitaminDStatus } from './vitaminD'
@@ -32,12 +34,14 @@ export function HomeScreen() {
   const navigate = useNavigate()
   const { settings } = useSettings()
   const wakeLock = useSession((s) => s.wakeLock)
+  const stopFeed = useStopFeed()
   const now = useNow(TICK_MS)
 
   // Re-subscribe at local midnight so "given today" moves to the new day.
   const dayStart = localDayBounds(now).start
   const query = useCallback(() => loadHomeData(dayStart), [dayStart])
   const data = useLiveQuery(query)
+  const runningFeed = data?.runningFeed ?? null
 
   const givenAt = data?.vitaminDGivenAt ?? null
   const vitamin = useVitaminD(settings?.vitaminDDose ?? '', givenAt)
@@ -82,53 +86,62 @@ export function HomeScreen() {
         )}
       </section>
 
-      <section className={styles.grid} aria-label="Quick log">
-        {data && vitStatus === 'due' && <VitaminDBanner onMarkGiven={vitamin.log} />}
+      <div className={styles.actions}>
+        {runningFeed && (
+          <ActiveTimerBanner feed={runningFeed} onOpen={() => navigate('/feeding')} />
+        )}
+        <section className={styles.grid} aria-label="Quick log">
+          {data && vitStatus === 'due' && <VitaminDBanner onMarkGiven={vitamin.log} />}
 
-        <BigButton
-          tone="feed"
-          icon={<BottleIcon size={30} />}
-          title="Feeding"
-          subtitle="Tap to start timer"
-          onClick={() => navigate('/feeding')}
-        />
-        <BigButton
-          tone="diaper"
-          icon={<DiaperIcon size={30} />}
-          title="Diaper"
-          subtitle="Quick log"
-          onClick={() => navigate('/diaper')}
-        />
-        <BigButton
-          tone="sleep"
-          icon={<MoonIcon size={30} />}
-          title="Sleep"
-          subtitle="Tap to start timer"
-          onClick={() => navigate('/sleep')}
-        />
-        <BigButton
-          tone="burp"
-          icon={<BurpIcon size={30} />}
-          title="Burping"
-          subtitle="Tap to start timer"
-          onClick={() => navigate('/burp')}
-        />
-        <BigButton
-          tone="vitd"
-          icon={<SunIcon size={30} />}
-          title="Vitamin D"
-          subtitle={givenAt !== null ? `Given ${formatClock(givenAt)} ✓` : 'Tap to log dose'}
-          onClick={vitamin.log}
-          disabled={!data}
-        />
-        <BigButton
-          tone="other"
-          icon={<PlusIcon size={30} strokeWidth={2.2} />}
-          title="Other"
-          subtitle="Pump, bath, note"
-          onClick={() => navigate('/other')}
-        />
-      </section>
+          {runningFeed ? (
+            <FeedStopButton feed={runningFeed} onStop={() => void stopFeed(runningFeed)} />
+          ) : (
+            <BigButton
+              tone="feed"
+              icon={<BottleIcon size={30} />}
+              title="Feeding"
+              subtitle="Tap to start timer"
+              onClick={() => navigate('/feeding')}
+            />
+          )}
+          <BigButton
+            tone="diaper"
+            icon={<DiaperIcon size={30} />}
+            title="Diaper"
+            subtitle="Quick log"
+            onClick={() => navigate('/diaper')}
+          />
+          <BigButton
+            tone="sleep"
+            icon={<MoonIcon size={30} />}
+            title="Sleep"
+            subtitle="Tap to start timer"
+            onClick={() => navigate('/sleep')}
+          />
+          <BigButton
+            tone="burp"
+            icon={<BurpIcon size={30} />}
+            title="Burping"
+            subtitle="Tap to start timer"
+            onClick={() => navigate('/burp')}
+          />
+          <BigButton
+            tone="vitd"
+            icon={<SunIcon size={30} />}
+            title="Vitamin D"
+            subtitle={givenAt !== null ? `Given ${formatClock(givenAt)} ✓` : 'Tap to log dose'}
+            onClick={vitamin.log}
+            disabled={!data}
+          />
+          <BigButton
+            tone="other"
+            icon={<PlusIcon size={30} strokeWidth={2.2} />}
+            title="Other"
+            subtitle="Pump, bath, note"
+            onClick={() => navigate('/other')}
+          />
+        </section>
+      </div>
 
       {vitamin.confirming && givenAt !== null && (
         <ConfirmDialog

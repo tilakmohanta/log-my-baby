@@ -63,6 +63,7 @@ describe('entries queries', () => {
         leftSec: 1,
         rightSec: 1,
         lastSide: 'left',
+        segments: [],
         topUp: 'none',
         topUpMl: 0,
         pausedIntervals: [],

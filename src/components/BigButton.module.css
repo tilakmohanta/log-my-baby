@@ -86,3 +86,13 @@
 
   border: 2px dashed var(--border-dash);
 }
+
+/* A running timer: the same button becomes STOP. */
+.stop {
+  --tile: var(--stop-tile);
+  --chip: var(--stop-chip);
+  --accent: var(--stop);
+  --soft: var(--stop-soft);
+
+  border: 2px solid var(--stop);
+}

@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import styles from './BigButton.module.css'
 
-export type BigButtonTone = 'feed' | 'diaper' | 'sleep' | 'burp' | 'vitd' | 'other'
+export type BigButtonTone = 'feed' | 'diaper' | 'sleep' | 'burp' | 'vitd' | 'other' | 'stop'
 
 interface BigButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'title'> {
   tone: BigButtonTone

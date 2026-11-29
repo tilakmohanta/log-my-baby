@@ -30,3 +30,8 @@
   font-size: var(--fs-lg);
   font-weight: 800;
 }
+
+.compact {
+  min-width: 64px;
+  font-size: var(--fs-xl);
+}

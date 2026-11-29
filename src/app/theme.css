@@ -32,6 +32,7 @@
   --feed-tile: #1e3147;
   --feed-chip: #2a4566;
   --feed-soft: #b9cfea;
+  --feed-border: #2f4f75;
 
   --diaper: #84d6a5;
   --diaper-tile: #1c3a2d;
@@ -55,6 +56,10 @@
 
   --stop: #ff7a6b;
   --stop-tile: #3d2224;
+  --stop-chip: #5a2e2e;
+  --stop-soft: #f5c1ba;
+  /* Text on the filled red STOP button */
+  --on-stop: #2a0d0a;
 
   /* Undo snackbar (light on dark, from the Home mockup) */
   --snackbar-bg: #f3efe8;
@@ -71,6 +76,7 @@
   --r-card: 22px;
   --r-btn: 26px;
   --r-section: 26px;
+  --r-choice: 30px;
   --r-pill: 999px;
 
   /* Sizes and spacing */
@@ -95,6 +101,9 @@
   --fs-title: 22px;
   --fs-2xl: 24px;
   --fs-3xl: 34px;
+  --fs-4xl: 44px;
+  --fs-amount: 48px;
+  --fs-timer: 96px;
 
   --font: 'Nunito', system-ui, sans-serif;
 

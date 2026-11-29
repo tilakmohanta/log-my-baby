@@ -1,0 +1,56 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 60%);
+}
+
+.dialog {
+  width: min(600px, calc(100% - 32px));
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.message {
+  margin: 0;
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+}
+
+.actions {
+  display: flex;
+  gap: var(--gap-sm);
+}
+
+.stop,
+.secondary,
+.primary {
+  flex: 1 1 0;
+  height: 64px;
+  border: 0;
+  border-radius: var(--r-lg);
+  font-size: var(--fs-lg);
+  font-weight: 800;
+}
+
+.stop {
+  background: var(--stop);
+  color: var(--on-stop);
+}
+
+.secondary {
+  background: var(--surface-2);
+  color: var(--text-soft);
+}
+
+.primary {
+  background: var(--feed);
+  color: var(--on-accent);
+}

@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest'
 import {
   atLocalTime,
   formatClock,
+  formatTimer,
+  pastTimeFromInput,
+  toTimeInputValue,
   formatAgo,
   formatAmount,
   formatCountdown,
@@ -97,5 +100,22 @@ describe('formatClock', () => {
     expect(formatClock(new Date(2026, 10, 29, 6, 40).getTime())).toBe('6:40 AM')
     expect(formatClock(new Date(2026, 10, 29, 17, 5).getTime())).toBe('5:05 PM')
     expect(formatTimeOfDay(10 * 60, new Date(2026, 10, 29).getTime())).toBe('10:00 AM')
+  })
+})
+
+describe('formatTimer / time inputs', () => {
+  it('formats m:ss and h:mm:ss', () => {
+    expect(formatTimer(7_000)).toBe('0:07')
+    expect(formatTimer((18 * 60 + 4) * 1000)).toBe('18:04')
+    expect(formatTimer((3600 + 5 * 60 + 9) * 1000)).toBe('1:05:09')
+    expect(formatTimer(-5)).toBe('0:00')
+  })
+
+  it('reads a time input as the latest past moment', () => {
+    const now = new Date(2026, 10, 29, 6, 0).getTime()
+    expect(toTimeInputValue(now)).toBe('06:00')
+    expect(pastTimeFromInput('05:40', now)).toBe(new Date(2026, 10, 29, 5, 40).getTime())
+    expect(pastTimeFromInput('23:50', now)).toBe(new Date(2026, 10, 28, 23, 50).getTime())
+    expect(pastTimeFromInput('', now)).toBeNull()
   })
 })

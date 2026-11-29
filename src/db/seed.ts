@@ -71,6 +71,10 @@ export async function seedDemoDay(now = Date.now()): Promise<void> {
               leftSec: 14 * 60,
               rightSec: 10 * 60,
               lastSide: 'right',
+              segments: [
+                { side: 'left', startAt: start },
+                { side: 'right', startAt: start + 14 * MIN },
+              ],
               topUp: k === 3 ? 'pumped' : 'none',
               topUpMl: k === 3 ? 20 : 0,
               pausedIntervals: [],

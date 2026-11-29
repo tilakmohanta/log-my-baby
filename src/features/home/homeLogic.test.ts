@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { BreastFeedDetails } from '../../db/types'
-import { nextStartSide } from './startSide'
+import { nextStartSide } from '../feeding/startSide'
 import { diaperDetail, feedDetail } from './tileDetails'
 
 const breast = (leftSec: number, rightSec: number, extra: Partial<BreastFeedDetails> = {}) =>
@@ -9,6 +9,7 @@ const breast = (leftSec: number, rightSec: number, extra: Partial<BreastFeedDeta
     leftSec,
     rightSec,
     lastSide: 'left',
+    segments: [],
     topUp: 'none',
     topUpMl: 0,
     pausedIntervals: [],

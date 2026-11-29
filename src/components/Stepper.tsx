@@ -9,10 +9,21 @@ interface StepperProps {
   step: number
   onChange: (value: number) => void
   format?: (value: number) => string
+  /** Narrower value column, for steppers placed side by side. */
+  compact?: boolean
 }
 
 /** − value + control with large touch targets. */
-export function Stepper({ label, value, min, max, step, onChange, format = String }: StepperProps) {
+export function Stepper({
+  label,
+  value,
+  min,
+  max,
+  step,
+  onChange,
+  format = String,
+  compact = false,
+}: StepperProps) {
   return (
     <div role="group" aria-label={label} className={styles.stepper}>
       <button
@@ -24,7 +35,10 @@ export function Stepper({ label, value, min, max, step, onChange, format = Strin
       >
         −
       </button>
-      <output className={styles.value} aria-live="polite">
+      <output
+        className={[styles.value, compact ? styles.compact : ''].join(' ').trim()}
+        aria-live="polite"
+      >
         {format(value)}
       </output>
       <button

@@ -16,6 +16,15 @@ export async function addEntry(entry: NewEntry, now = Date.now()): Promise<numbe
   return id as number
 }
 
+/** Saves changes to an existing entry, stamping `updatedAt`. */
+export async function updateEntry(entry: Entry, now = Date.now()): Promise<void> {
+  await db.entries.put({ ...entry, updatedAt: now })
+}
+
+export async function getEntry(id: number): Promise<Entry | undefined> {
+  return db.entries.get(id)
+}
+
 export async function deleteEntry(id: number): Promise<void> {
   await db.entries.delete(id)
 }

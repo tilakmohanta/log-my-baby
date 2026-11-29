@@ -103,3 +103,32 @@ export function formatAmount(ml: number, units: MilkUnits): string {
   const oz = Math.round((ml / ML_PER_OZ) * 2) / 2
   return `${oz} oz`
 }
+
+/** A live stopwatch: "0:07", "18:04", and "1:05:09" from one hour. */
+export function formatTimer(elapsedMs: number): string {
+  const total = Math.floor(Math.max(0, elapsedMs) / 1000)
+  const h = Math.floor(total / 3600)
+  const m = Math.floor((total % 3600) / 60)
+  const s = String(total % 60).padStart(2, '0')
+  return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`
+}
+
+/** "HH:MM" (24-hour) for an `<input type="time">`. */
+export function toTimeInputValue(ts: number): string {
+  const d = new Date(ts)
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+}
+
+/**
+ * The most recent moment, at or before `now`, with this "HH:MM" wall-clock time: a time later
+ * than now means yesterday. Null for an empty or malformed value.
+ */
+export function pastTimeFromInput(value: string, now: number): number | null {
+  const match = /^(\d{2}):(\d{2})$/.exec(value)
+  if (!match) return null
+  const minutes = Number(match[1]) * HOUR_MIN + Number(match[2])
+  const today = atLocalTime(now, minutes)
+  if (today <= now) return today
+  const d = new Date(now)
+  return atLocalTime(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1).getTime(), minutes)
+}

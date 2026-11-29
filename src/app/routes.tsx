@@ -1,10 +1,14 @@
 import type { ReactNode } from 'react'
 import { Navigate, type RouteObject } from 'react-router-dom'
+import { BurpPlaceholder } from '../features/burp/BurpPlaceholder'
+import { FeedDetailsScreen } from '../features/feeding/FeedDetailsScreen'
+import { FeedingScreen } from '../features/feeding/FeedingScreen'
 import { HomeScreen } from '../features/home/HomeScreen'
 import { SettingsScreen } from '../features/settings/SettingsScreen'
 import { SetupScreen } from '../features/setup/SetupScreen'
 import { TapToStart } from '../features/start/TapToStart'
 import { TodayScreen } from '../features/today/TodayScreen'
+import { ActivityLayout } from './ActivityLayout'
 import { FullScreenPlaceholder } from './FullScreenPlaceholder'
 import { RailLayout } from './RailLayout'
 import { RequireSettings } from './RequireSettings'
@@ -21,10 +25,8 @@ function guarded(element: ReactNode): ReactNode {
 
 /** Activity screens that open full screen from Home; placeholders until their phase. */
 const ACTIVITY_PLACEHOLDERS: { path: string; title: string }[] = [
-  { path: '/feeding', title: 'Feeding' },
   { path: '/diaper', title: 'Diaper' },
   { path: '/sleep', title: 'Sleep' },
-  { path: '/burp', title: 'Burping' },
   { path: '/other', title: 'Other' },
 ]
 
@@ -38,16 +40,25 @@ export const routes: RouteObject[] = [
       </RequireStarted>
     ),
   },
-  ...ACTIVITY_PLACEHOLDERS.map(({ path, title }) => ({
-    path,
-    element: guarded(<FullScreenPlaceholder title={title} />),
-  })),
   {
-    element: guarded(<RailLayout />),
+    element: guarded(<ActivityLayout />),
     children: [
-      { path: '/home', element: <HomeScreen /> },
-      { path: '/today', element: <TodayScreen /> },
-      { path: '/settings', element: <SettingsScreen /> },
+      { path: '/feeding', element: <FeedingScreen /> },
+      { path: '/feeding/:id/details', element: <FeedDetailsScreen /> },
+      // Burping comes in phase 6; for now it only confirms the feed and offers Skip.
+      { path: '/burp', element: <BurpPlaceholder /> },
+      ...ACTIVITY_PLACEHOLDERS.map(({ path, title }) => ({
+        path,
+        element: <FullScreenPlaceholder title={title} />,
+      })),
+      {
+        element: <RailLayout />,
+        children: [
+          { path: '/home', element: <HomeScreen /> },
+          { path: '/today', element: <TodayScreen /> },
+          { path: '/settings', element: <SettingsScreen /> },
+        ],
+      },
     ],
   },
   { path: '/', element: <Navigate to="/home" replace /> },
