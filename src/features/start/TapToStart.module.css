@@ -1,0 +1,49 @@
+.screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: var(--gap);
+  background: var(--bg);
+  text-align: center;
+}
+
+.app {
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.name {
+  margin: 0 0 14px;
+  font-size: var(--fs-3xl);
+  font-weight: 800;
+}
+
+.start {
+  width: min(420px, 70vw);
+  height: min(140px, 34vh);
+  min-height: var(--touch-min);
+  border: 2px solid var(--feed);
+  border-radius: var(--r-btn);
+  background: var(--feed-tile);
+  color: var(--text);
+  font-size: var(--fs-3xl);
+  font-weight: 800;
+}
+
+.start:active {
+  background: var(--feed-chip);
+}
+
+.hint {
+  margin: 10px 0 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}

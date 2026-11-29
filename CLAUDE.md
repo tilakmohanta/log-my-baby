@@ -5,7 +5,7 @@ web app (PWA). It runs full screen in landscape on a dedicated Android phone mou
 the wall, always on and always plugged in. One device, one family: no accounts, no
 server, no sync.
 
-- Behaviour: `docs/SPEC.md` is the source of truth.
+- Behaviour: `docs/specs.md` is the source of truth.
 - Look: `docs/design/*.png` are the screens to match (layout, colours, sizes).
 - Mockup source: `docs/design/*.html` are the HTML mockups behind those screens. Read them
   for exact colours, font sizes, spacing, radii, labels and screen steps (for example the

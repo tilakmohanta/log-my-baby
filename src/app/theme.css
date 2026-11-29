@@ -1,0 +1,85 @@
+/*
+ * Log My Baby theme. All colours, radii and sizes come from docs/design (the HTML mockups).
+ * Components must use these variables, never raw hex values.
+ */
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('../assets/fonts/Nunito-latin-variable.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: #14161f;
+  --surface: #1d2030;
+  --surface-2: #262a3d;
+  --surface-3: #33384f;
+  --border-dash: #3a3f58;
+  --ring-track: #2b3048;
+
+  /* Text (warm, never pure white) */
+  --text: #f3efe8;
+  --text-muted: #a6abbf;
+  --text-soft: #c9ccd8;
+
+  /* Activity colours: accent / tile background / icon chip / tile subtitle */
+  --feed: #8ec0ff;
+  --feed-tile: #1e3147;
+  --feed-chip: #2a4566;
+  --feed-soft: #b9cfea;
+
+  --diaper: #84d6a5;
+  --diaper-tile: #1c3a2d;
+  --diaper-chip: #275240;
+  --diaper-soft: #b8dec7;
+
+  --sleep: #b4a8ff;
+  --sleep-tile: #2b2748;
+  --sleep-chip: #3b3563;
+  --sleep-soft: #cec7f5;
+
+  --burp: #6fd3cd;
+  --burp-tile: #183a3a;
+  --burp-chip: #22504f;
+  --burp-soft: #b3e1de;
+
+  --vitd: #f5c063;
+  --vitd-tile: #3d3220;
+  --vitd-chip: #57472b;
+  --vitd-soft: #e9d9b8;
+
+  --stop: #ff7a6b;
+
+  /* Radii */
+  --r-sm: 14px;
+  --r-md: 16px;
+  --r-lg: 18px;
+  --r-card: 22px;
+  --r-btn: 26px;
+  --r-pill: 999px;
+
+  /* Sizes and spacing */
+  --touch-min: 56px;
+  --gap: 16px;
+  --gap-sm: 10px;
+  --rail-w: 64px;
+
+  /* Type scale */
+  --fs-2xs: 11px;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+  --fs-3xl: 34px;
+
+  --font: 'Nunito', system-ui, sans-serif;
+
+  --focus-ring: 0 0 0 3px var(--feed);
+}

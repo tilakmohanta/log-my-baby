@@ -1,0 +1,28 @@
+.rail {
+  flex: 0 0 var(--rail-w);
+  width: var(--rail-w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-sm);
+  padding-top: 6px;
+}
+
+.item {
+  width: var(--touch-min);
+  height: var(--touch-min);
+  border-radius: var(--r-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.active {
+  background: var(--surface-2);
+  color: var(--text);
+}
